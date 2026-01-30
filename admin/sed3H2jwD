@@ -1,0 +1,102 @@
+<%
+'	Ver 3.0 9/20/2006
+'	All code property of Relief in the World
+'	Not to be reused without written permission from www.reliefintheworld.com
+
+	Response.Buffer = true
+'	if not session("adminAccess") then Response.Redirect("login.asp?task=logout")
+	if not session("passAccess") then Response.Redirect("login.asp?task=logout")
+%>
+
+	<!--#include file='../ssi/dbconn.asp'-->
+
+	<!--#include file='../ssi/asi_record_display.asp'-->
+
+	<!--#include file='../ssi/functions_record_display.asp'-->
+
+	<!--#include file='../ssi/functions_extras.asp'-->
+	<!-- getAccountName -->
+
+<%
+'	+++++	Define page vars
+	pageSingle = "Group Log Entry"
+	pageMultiple = "Group Log Entries"
+	rCountText = "<!-!> on file." '	<!-!> is replaced on display
+	frameName = "log_display_content"
+	tableWidth = 680
+	colSpan = 12
+
+	lowGroup = 1 ' getGroupRange() global vars
+	highGroup = 9998
+	show9999 = true
+	showUnused = true
+	call getGroupRange() ' ../ssi/asi_record_display.asp
+	if not session("adminAccess") then show9999 = false
+	
+	pageTitle = "Groups " & lowGroup & " Through " & highGroup
+	basePageTitle = "<a href='../kb/menu_log.asp' class='linkHeading'>Group Log:</a>&nbsp;"
+		
+	set rsDB = Server.CreateObject("ADODB.Recordset")
+
+'	See if a new range of groups to display has been entered
+	if Request.Form("task") = "newRange" or Request.querystring("task") = "newRange" then
+		
+		if Request.Form("lowGroup") <> "" then tempLowGroup = Request.Form("lowGroup")
+		if Request.Form("highGroup") <> "" then tempHighGroup = Request.Form("highGroup")
+
+		if Request.querystring("lowGroup") <> "" then tempLowGroup = Request.querystring("lowGroup")
+		if Request.querystring("highGroup") <> "" then tempHighGroup = Request.querystring("highGroup")
+
+		
+		if (not isNumeric(tempLowGroup)) or (tempLowGroup < 1 or tempLowGroup > 9999 ) then tempLowGroup = lowGroup
+		if not isNumeric(tempLowGroup) then tempLowGroup = 1
+		
+		if (not isNumeric(tempHighGroup)) or (tempHighGroup < 1 or tempHighGroup > 9999 ) then tempHighGroup = highGroup
+		if not isNumeric(tempHighGroup) then tempHighGroup = 9998
+		
+		lowGroup = cInt(tempLowGroup) ' re-assign
+		highGroup = cInt(tempHighGroup)
+		
+		if highGroup < lowGroup then ' switch around range
+			lowGroup = cInt(tempHighGroup)
+			highGroup = cInt(tempLowGroup)
+		end if
+		
+		SQL = "UPDATE settings SET lowGroup=" & lowGroup & ", highGroup=" & highGroup & " WHERE ID = " & session("adminID")
+		rsDB.Open SQL, adminConn , 0,1
+	end if ' newRange
+
+'	+++++	Set up record count text
+	if lcase(session("logYear")) <> "all" then
+		yearFilter = " AND (lblDate >= #1/1/" & session("logYear") & "# AND lblDate <= #12/31/" & session("logYear") & "#)"
+'		yearFilter = " AND (dateUpdated >= #1/1/" & session("logYear") & "# AND dateUpdated <= #12/31/" & session("logYear") & "#)"
+		yearFilterText = " from the year " & session("logYear")
+		else
+			yearFilterText = " from all years"
+	end if
+	
+'	+++++	Determine search state
+	select case Request.QueryString("search")
+		case "yes"
+			Session("searchField") = Request.Form("searchField") ' look for form field first
+			Session("searchText") = Request.Form("searchText") ' look for form field first
+			if Request.QueryString("searchField") <> "" then Session("searchField") = Request.QueryString("searchField")
+			if Request.QueryString("searchText") <> "" then Session("searchText") = Request.QueryString("searchText")
+		case "hold"
+			Session("searchField") = Session("searchField")
+			Session("searchText") = Session("searchText")
+		case else
+			Session("searchField") = ""
+			Session("searchText") = ""
+	end select
+	
+	session("searchText") = trim(replace(Session("searchText"),chr(34),"")) ' remove " from SQL statement
+	
+	if Session("searchText") <> "" and isNumeric(Session("searchText")) and Session("searchField") <> "year" and Session("searchField") <> "ID" then
+		if Session("searchField") <> "groupCode" then Session("searchField") = "logID"
+	end if
+	
+'	+++++	Set up search criteria for SQL SELECT statement
+	select case Session("searchField")
+	
+		case "ID" ' account.ID

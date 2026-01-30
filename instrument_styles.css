@@ -1,0 +1,36 @@
+body {
+	background-color: #FFFFFF;
+	background-image:none;
+}
+
+
+.btn-default.active{
+	background-color: #286090 !important;
+	color:#fff;
+}
+
+.btn-default:hover,.btn-default.active:hover, .btn-default:focus,.btn-default.active:focus{
+	background-color: #286090 !important;
+	color:#fff !important;
+}
+
+.btn-default:hover,.btn-default.active:hover, .btn-default:focus,.btn-default.active:focus{
+	background-color: #286090 !important;
+	color:#fff !important;
+}
+
+.btn-race{
+	margin:5px 5px !important;
+}
+
+.borderAlert, .borderAlert:focus{
+	border-color: #7b150b !important;
+	border-width: 3px;
+	outline-color: #7b150b !important;
+	outline: 0;
+}
+
+label.glyphicon-remove-circle {
+    color: #7b150b;
+    font-weight: bold;
+}

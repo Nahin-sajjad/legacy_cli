@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /_private/
+Disallow: /admin/
+Disallow: /emailer/
+Disallow: /kb/
+Disallow: /ssi/
+Disallow: /tools/

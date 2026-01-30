@@ -1,0 +1,308 @@
+<SCRIPT LANGUAGE="VBScript" RUNAT="Server">
+' ============================================================
+' Classic ASP global.asa  (Contabo / local SQL Server)
+' - NO includes (ASP 0137 safe)
+' 
+' - Logs errors to /App_Data/globalasa.log
+' ============================================================
+
+' ---------- tiny logger ----------
+Sub LogGA(msg)
+  On Error Resume Next
+  Dim fso, p, ts
+  Set fso = CreateObject("Scripting.FileSystemObject")
+  p = Server.MapPath("/App_Data")
+  If Not fso.FolderExists(p) Then fso.CreateFolder p
+  Set ts = fso.OpenTextFile(p & "\globalasa.log", 8, True)
+  ts.WriteLine Now() & " | " & msg
+  ts.Close
+End Sub
+
+' ---------- stats DB connection string ----------
+Private Function StatsCS()
+  StatsCS = "Driver={ODBC Driver 17 for SQL Server};" & _
+            "Server=localhost,1433;" & _
+            "Database=stats;" & _
+            "Uid=clidbuser;" & _
+            "Pwd={fasfDhfdFVcsdf&s&kijuhy};" & _
+            "Encrypt=yes;TrustServerCertificate=yes;Connection Timeout=30"
+End Function
+
+' ============================================================
+' Application_OnStart  (runs once per app recycle)
+' ============================================================
+Sub Application_OnStart
+  On Error Resume Next
+
+  ' ----- Site constants (match Azure) -----
+  Application("domainName")           = "assess.connectiveleadership.com"
+  Application("vanityDomainName")     = "ConnectiveLeadership.com"
+  Application("vanityDomainNameFull") = "assess.connectiveleadership.com"
+
+  Application("mainEmail")  = "cli@connectiveleadership.com"
+  Application("mainEmail2") = "cli@connectiveleadership.com"
+  Application("adminEmail") = "tech@connectiveleadership.com"
+  Application("orderEmail") = "finance@connectiveleadership.com"
+  Application("auxEmail")   = "cli@connectiveleadership.com"
+
+  Application("contactCookie")      = "asiContactInfo"
+  Application("companyName")        = "Connective Leadership Institute"
+  Application("companyAddress")     = "1520 East California Blvd."
+  Application("cityStateZip")       = "Pasadena, California 91106"
+  Application("phoneNum")           = "+1-626-584-5800"
+  Application("phoneNumTollFree")   = ""
+  Application("faxNum")             = "+1-626-584-9500"
+  Application("baseTitle")          = "CLI: The Connective Leadership Institute : "
+  Application("companyInitials")    = "CLI"
+
+  Application("orderMinimum")       = 0
+  Application("itemsPerPage")       = 15
+  Application("stockSystem")        = "noTrack"
+  Application("shippingSystem")     = "flatFee"
+  Application("shipInternational")  = True
+  Application("domesticShipCountry")= "United States"
+  Application("domesticShipCode")   = 840
+  Application("salesTax")           = 0
+  Application("salesTaxState")      = "California"
+  Application("salesTaxStateShort") = "CA"
+
+  Application("cartFolder")           = "tools"
+  Application("cartImagesFolder")     = "tools/images/products"
+  Application("cartSize")             = 20
+  Application("maxQty")               = 99
+  Application("generatedFilesFolder") = "generated"
+  Application("itemDisplayFolder")    = "generated"
+  Application("itemListsFolder")      = "generated"
+  Application("emailerFolder")        = "emailer"
+  Application("documentsFolder")      = "documents"
+  Application("graphFolder")          = "tools"
+
+  Application("graphColorAsiM")      = "002060"
+  Application("graphColorAsiF")      = "990033"
+  Application("graphColorOasiM")     = "000099"
+  Application("graphColorOasiF")     = "990033"
+  Application("graphColorAsset")     = "CC9900"
+  Application("graphColorComposite") = "CCCCCC"
+  Application("graphColorAsiComp")   = "CCCCCC"
+  Application("graphColorOasiComp")  = "999999"
+  Application("graphColorDefault")   = "00FF00"
+  Application("graphColor360")       = "336666"
+  Application("graphColor360M")      = "336666"
+  Application("graphColor360F")      = "336666"
+
+  Application("webmasterLink") = "<a href='/asi/cli_info.asp' class='linkMed'>contact us</a>"
+
+  ' ----- Ensure stats schema/tables/seed row -----
+  Dim cn, sql, ok
+  Set cn = Server.CreateObject("ADODB.Connection")
+  cn.Open StatsCS()
+  ok = (Err.Number = 0)
+  If Not ok Then
+    LogGA "AppStart: stats connect failed: " & Err.Number & " - " & Err.Description
+    Err.Clear
+  Else
+    ' create schema [stats] if missing
+    cn.Execute "IF SCHEMA_ID('stats') IS NULL EXEC('CREATE SCHEMA stats');"
+    If Err.Number <> 0 Then
+      LogGA "AppStart: create schema failed: " & Err.Number & " - " & Err.Description
+      Err.Clear
+    End If
+
+    ' create tables in [stats] schema if missing
+    sql = ""
+    sql = sql & "IF OBJECT_ID('stats.stats','U') IS NULL " & _
+                "BEGIN " & _
+                "  CREATE TABLE stats.stats (" & _
+                "    ID int NOT NULL PRIMARY KEY, " & _
+                "    startDate date NULL, currentDate date NULL, " & _
+                "    totalVisits int NOT NULL DEFAULT(0), " & _
+                "    totalRecord1 int NOT NULL DEFAULT(0), " & _
+                "    totalRecord2 int NOT NULL DEFAULT(0)); " & _
+                "END; "
+    sql = sql & "IF OBJECT_ID('stats.monthlyData','U') IS NULL " & _
+                "BEGIN " & _
+                "  CREATE TABLE stats.monthlyData (" & _
+                "    monthID int IDENTITY(1,1) PRIMARY KEY, " & _
+                "    visits int NOT NULL DEFAULT(0), " & _
+                "    record1 int NOT NULL DEFAULT(0), " & _
+                "    record2 int NOT NULL DEFAULT(0), " & _
+                "    statDate date NOT NULL); " & _
+                "  CREATE INDEX IX_monthlyData_statDate ON stats.monthlyData(statDate); " & _
+                "END; "
+    sql = sql & "IF NOT EXISTS (SELECT 1 FROM stats.stats WHERE ID=1) " & _
+                "  INSERT stats.stats (ID,startDate,currentDate,totalVisits,totalRecord1,totalRecord2) " & _
+                "  VALUES (1, CONVERT(date,GETDATE()), CONVERT(date,GETDATE()), 0, 0, 0);"
+
+    cn.Execute sql
+    If Err.Number <> 0 Then
+      LogGA "AppStart: stats DDL failed: " & Err.Number & " - " & Err.Description
+      Err.Clear
+    End If
+
+    If cn.State = 1 Then cn.Close
+  End If
+  Set cn = Nothing
+End Sub
+
+' ============================================================
+' Session_OnStart  (runs each new session)
+' ============================================================
+Sub Session_OnStart
+  On Error Resume Next
+
+  Session.Timeout         = 240
+  Session("onWeb")        = True
+  Application("siteDown") = False
+
+  ' keep this var for compatibility (not used)
+  Dim statsPath : statsPath = Server.MapPath("/_private/stats.mdb")
+
+  ' ----- Stats bump (same semantics as old Azure) -----
+  Dim cn, dISO, mISO, ok, sql
+  Set cn = Server.CreateObject("ADODB.Connection")
+  cn.Open StatsCS()
+  ok = (Err.Number = 0)
+  If Not ok Then
+    LogGA "SessionStart: stats connect failed: " & Err.Number & " - " & Err.Description
+    Err.Clear
+  Else
+    ' ISO date strings to avoid locale issues
+    dISO = CStr(Year(Date)) & "-" & Right("0" & Month(Date),2) & "-" & Right("0" & Day(Date),2)
+    mISO = CStr(Year(Date)) & "-" & Right("0" & Month(Date),2) & "-01"
+
+    ' ensure monthly row exists
+    sql = "IF NOT EXISTS (SELECT 1 FROM stats.monthlyData WHERE statDate = CONVERT(date,'" & mISO & "',23)) " & _
+          "INSERT stats.monthlyData (visits,record1,record2,statDate) VALUES (0,0,0,CONVERT(date,'" & mISO & "',23));"
+    cn.Execute sql
+
+    ' increment monthly visits
+    sql = "UPDATE stats.monthlyData SET visits = visits + 1 WHERE statDate = CONVERT(date,'" & mISO & "',23);"
+    cn.Execute sql
+
+    ' update daily/current totals (row ID=1)
+    sql = "UPDATE stats.stats SET " & _
+          "startDate = CASE WHEN startDate='2000-01-01' THEN CONVERT(date,'" & dISO & "',23) ELSE startDate END, " & _
+          "currentDate = CONVERT(date,'" & dISO & "',23), " & _
+          "totalVisits = totalVisits + 1 " & _
+          "WHERE ID=1;"
+    cn.Execute sql
+
+    If Err.Number <> 0 Then
+      LogGA "SessionStart: stats update failed: " & Err.Number & " - " & Err.Description
+      Err.Clear
+    End If
+
+    If cn.State = 1 Then cn.Close
+  End If
+  Set cn = Nothing
+
+  ' ----- Session defaults (match Azure) -----
+  Session("adminID")           = 0
+  Session("adminFullName")     = ""
+  Session("translationAccess") = False
+  Session("passAccess")        = False
+  Session("adminAccess")       = False
+  Session("webMasterAccess")   = False
+  Session("searchField")       = ""
+  Session("searchText")        = ""
+  Session("searchFilter")      = ""
+  Session("sortBy")            = ""
+  Session("lowHigh")           = ""
+  Session("recordsPerPage")    = 30
+  Session("menuTree")          = ":"
+
+  Session("translatorYear")    = CStr(Year(Date()))
+  Session("administratorYear") = CStr(Year(Date()))
+  Session("instrumentYear")    = CStr(Year(Date()))
+  Session("logYear")           = CStr(Year(Date()))
+  Session("documentYear")      = CStr(Year(Date()))
+  Session("linkYear")          = CStr(Year(Date()))
+  Session("leadYear")          = CStr(Year(Date()))
+  Session("memberYear")        = CStr(Year(Date()))
+  Session("leaderYear")        = CStr(Year(Date()))
+  Session("orderYear")         = CStr(Year(Date()))
+  Session("productYear")       = CStr(Year(Date()))
+
+  Session("cartSummaryHtml") = "The cart is empty"
+  Session("orderSaved")      = False
+  Session("cartItem")        = 0
+
+  Dim maxSlots, i
+  maxSlots = 99
+  If IsNumeric(Application("maxQty")) Then maxSlots = CInt(Application("maxQty"))
+  For i = 1 To maxSlots
+    Session("itemID"  & i) = ""
+    Session("itemNum" & i) = ""
+    Session("itemName"& i) = ""
+    Session("itemQ"   & i) = 0
+    Session("itemPrice"& i)= 0
+  Next
+
+  ' Customer / group leader defaults
+  Session("shipMethodID")  = 2
+  Session("poNum")         = ""
+  Session("comments")      = ""
+
+  Session("memberID")      = 0
+  Session("memberAccess")  = False
+  Session("memberName")    = ""
+  Session("accountType")   = 0
+  Session("orderTypeID")   = 0
+
+  Session("memberGroupCode") = 0
+  Session("groupMenuHtml")   = ""
+
+  ' ASI specific
+  Session("overlayRecord1")  = ""
+  Session("overlayRecord2")  = ""
+
+  Session("groupCode")       = 0
+  Session("groupName")       = ""
+  Session("asiAllowed")      = False
+  Session("oasiAllowed")     = False
+  Session("assetAllowed")    = False
+  Session("groupTypeID")     = 0
+
+  For i = 1 To 6
+    Session("asset" & i) = ""
+  Next
+
+  ' ASI L-BL Inventory vars
+  Session("language")      = "usa"
+  Session("lblVersion")    = ""     ' 13R, 13O, 13A
+  Session("section1OK")    = False
+  Session("section2OK")    = False
+  Session("section2")      = ""
+  Session("section2index") = 0
+  For i = 1 To 9
+    Session("section2batch" & i) = ""
+  Next
+
+  Session("asiID")         = 0
+  Session("resultsAccess") = False
+
+  Session("invDate")     = ""
+  Session("invTitle")    = ""
+  Session("invFirstName")= ""
+  Session("invLastName") = ""
+  Session("invAddress")  = ""
+  Session("invAddress2") = ""
+  Session("invCity")     = ""
+  Session("invState")    = ""
+  Session("invZip")      = ""
+  Session("invCountry")  = 840
+  Session("invPhone")    = ""
+  Session("invEmail")    = ""
+
+  Session("lblStart")    = 0
+  Session("showGovOnly") = False
+  Session("showAllSOC")  = False
+  Session("deleteActive")= False
+End Sub
+
+Sub Session_OnEnd
+End Sub
+
+Sub Application_OnEnd
+End Sub
+</SCRIPT>
