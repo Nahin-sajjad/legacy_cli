@@ -1,0 +1,614 @@
++++++++++++++++++++++++++++++++++++
+Setting up a new group:
++++++++++++++++++++++++++++++++++++
+
+) Verify this is a new group leader and they do not already have an account set up with the ASI.
+
+Admin > Group Leaders > Do a search for the persons name
+
+Admin > Group log > Do a search for the persons name
+
+
+
++++++++++++++++++++++++++++++++++++
+Temporary additional New Group welcome letter:
++++++++++++++++++++++++++++++++++++
+
+The ASI has set up a new group #  for you called ''.
+
+We will send 2 emails to you that the ASI is using as part of its new system.
+
+1) One email contains information on your group, your new ASI Research Center log in information, and links to various help and instruction documents available from the ASI.
+This email should be kept on file, or printed out.
+
+2) A second email contains information the participants in your group will need to log in and use an ASI Inventory online.
+This email should be forwarded to all participants in your group.
+
+
+Please try the 'Log in to the ASI Research Center' link in the 'group leader introduction' email and log in to the new ASI Research Center to see what is available to you there.
+Hopefully you will find this useful and this is where you can learn about the status of your groups at any time you need.
+
+
+Heather is no longer with the ASI and I am handling her job temporarily.
+Please do not email or call Heather anymore and email me with questions.
+
+The ASI has gone through a lot of changes in the past few months.
+The instructions for using the ASI online will be improved in the next few months.
+
+
++++++++++++++++++++++++++++++++++++
+New Group welcome letter:
++++++++++++++++++++++++++++++++++++
+
+Hello firstName,
+
+**This is a private email for Group Leaders only and should not be forwarded to participants.**
+
+A group has been set up for you and it is ready to use. 
+Detailed instructions for your participants including the username and password needed to log in will be emailed in a separate email.
+
+<b>Group Number: 461</b>
+Group Name: Greek Leaders
+Participant log in username: greeklife
+Participant log in password: bobcats
+
+ASI Access allowed
+OASI Access not allowed
+ASSET Access not allowed
+Participant results viewing allowed.
+
+<b>Requested records upon group closure:</b>
+<ul><li>Group composite graph</li>
+<li>Male composite graph</li>
+<li>Female composite graph</li>
+<li>....more...</li>
+</ul>
+
+A Group Summary Status Report will be emailed to you automatically each monday that includes a list of all records that have been submitted by participants in the group. There is a link at the bottom of the Group Summary Report that allows you to request a report at any time that you should need one.
+
+<b>ASI Research Center</b>
+A link to log into the ASI Research Center is also at the bottom of the report page.  The ASI Research Center allows a group leader access to information about their group and the ASI knowledge base.
+
+Group Leader log in username: email
+Group Leader log in password: password
+
+If you have any questions, please feel free to contact the Institute.
+
+
+
++++++++++++++++++++++++++++++++++++
+Procedure for creating .pdf's from admin area pages:
++++++++++++++++++++++++++++++++++++
+
+Ensure that the 'File > Page Setup > Margins/ Header & footer' is configured so the URL of the www.achievingstyles.com website does not print in the header or footer of pages printed from your browser.
+
+
+Q: How do I make .pdf files from the website?
+A: Use the Printer Setup PDF995 or Adobe Acrobat utility to 'print' a .pdf file from a web browser.
+
+Q: How would I insert .pdf files into a powerpoint presentation?
+A: ??
+
+
++++++++++++++++++++++++++++++++++++
+Procedure for an ASI admin to manually email an Instrument User (User) the lastName/userID (username/password) required for them to log in and view their results online. http://www.achievingstyles.com/instruments/login_inventory.asp?passLevel=results
++++++++++++++++++++++++++++++++++++
+
+The ASI ID#, users name, or users email address will be required to manually email a user their log in information.
+An email address for a User is not always on file in the ASI database because a User is not required to enter one when taking an Instrument online and searching for a Users record by email address will not always find a match.
+If there is no email address on file for the person requesting the log in codes their email address will need to be obtained and entered in the ASI database before login codes can be automatically emailed to the User.  (See instructions for verbally giving a user their log in codes if no email address exists) 
+Doing a 'Search by Full Name' of inventory records using the participants name is a good way to find the record for someone who has taken an inventory in the past.
+
+1) Log in to the asi admin area
+http://www.achievingstyles.com/admin/login.asp
+
+2) click 
+To find the ASI ID# or users last name use the Search for records navigation menu link or the navigation menu search options. If you have the persons name, search for his/her name to find his/her record and ASI ID#. If you have his/her ID#, search for the ID# to find his/her record. Click on the users ASI ID# to display the data for the record.
+ 
+On the bottom of the screen under the Record Options heading, click the 'Email user his/her results viewing info.' link to automatically send an email with the required info to the user. Make sure there is an email address listed in the users record info or the email will not go through
+
+
+
++++++++++++++++++++++++++++++++++++
+Procedure for an ASI admin to manually find and verbally give an Instrument User (User) the lastName/userID (username/password) required for them to log in and view their results online. http://www.achievingstyles.com/instruments/login_inventory.asp?passLevel=results
++++++++++++++++++++++++++++++++++++
+
+
+Extra info:
+
+Q: Instead of creating graphs, and embedding them in emails, maybe we can create an email that goes to the leader with links to the ASI site graph generation pages?
+A: Login required? Or pass a 'secret' code in the email to verify code save in db?
+
+One of our goals at this time in the evolution of the ASI is to move as many tasks as possible that group leaders or participants can perform away from the hands of ASI administrators.
+With this in mind a new 'Study group request' system has been added to try and eliminate the flurry of emails that seem to take place in the process of setting up a group.
+The link is currently kinda hidden.....(the main site needs work also). Here is a new 'group leader' page and the request form.
+http://www.achievingstyles.com/tools/group_index.asp
+http://www.achievingstyles.com/tools/group_request.asp
+All requests for groups should be directed to this page.  Group requests then come into our system as a 'lead', and the ASI is notified.  An ASI admin can then review the 'leads' and decide what to do. Set up a new group leader account? add this request to an existing group leader account? Ask more questions if this is a custom case...etc.
+A custom request like #4 should just have that text added to the 'comments' area of the group request form.
+This process will allow the ASI to review, respond and track requests in a systematic way.
+Anyone needing a group will simply go to the request page for now on.
+
+++++++++++++++++++++++++++++++++++
+group closed email
+++++++++++++++++++++++++++++++++++
+If a person tries to log in using codes for a group that is closed they get this detailed message now telling the user the group is closed and the group leaders email address is displayed.
+Access to group 766 has been closed on 2/1/2007
+Please contact your Group Leader Michelle Jones, at mjones@providence.edu.
+Click here to view the results for an inventory you have taken in the past.
+
+++++++++++++++++++++++++++++++++++
+Closing a group:
+++++++++++++++++++++++++++++++++++
+1) We now ask group leaders when a group is expected to close when we first set up the group.
+2) For now groups are manually closed by entering a date in the Date Closed field on the 'Edit a Log Entry' page in the ASI admin area. A data in the Date Closed field means the group is closed, no date means the date is still open.
+To find groups that should be closed, in the ASI admin area, clicking on 'Group Log', then 'View open groups' will display all open groups and clicking, 'Recent Group Activity' and scrolling to the lower part of the page displays the 'Open groups with an ASI Count within 10 expected users'. 
+This system attempts to identify groups that should be closed.
+3) Access to use an inventory as part of that group is no longer allowed once a group is closed.
+If a person tries to log in using username/password codes for a group that is closed they get a detailed message telling the participant that the group is closed and the group leaders email address is displayed so they can email the group leader directly if they have questions.
+4) Depending on the level of group leader ability to use the ASI research center to view, print, or email their own composite graphs the Group composite, Male and female composite ASI or OASI graphs should be created and emailed to the group leader. Right now we have to manually view then email this info to group leaders or encourage them to get it themselves in the ASI research center.
+5) A group summary report should be sent to the group leader.
+6) A new invoice should be created and sent to the group leader informing them the group is closed and payment should be made. The actual number of participants in the group compared to the initial number of estimated participants in the group should be reviewed and the invoice should reflect the ACTUAL number of participants in the group
+If a pre-payment has been made when the group was opened any difference between the actual and estimated number of participants should be credited or debited on the original invoice. If there are additional inventories that need to be billed for 'Add a new item' to the original invoice so that both the original charge and the new charge will be visible.  If a credit is due, add the credit to the 'Adjustment Amount' and 'Adjustment Reason' part of the invoice. Add a negative number to have an amount subtracted from the invoice total.
+
+In the future we aim to automate several of these tasks.  The ideal procedure would be...
+1) A scheduled task will be used to review all open groups on a daily basis and automatically close a group when the closed date is reached.
+2) Access to use an inventory as part of that group will be removed
+3) A group summary report automatically created and emailed to the group leader.
+4) Group, Male and female composite ASI or OASI graphs are automatically created and emailed to the group leader.
+5) An invoice is automatically created and emailed to the group leader.
+
++++++++++++++++++++++++++++++++
+Q: Is there a way to set up an autmatic notification where if there has been no activity in a group for a certain period of time then we automatically close them or something?
+A: If all groups have a specific 'closing date' then would that take care of this situation?
+Maybe we need a 'standard time limit' policy for an open group?
+
+
++++++++++++++++++++++++++++++++++
+
+I also included a question - Can we add people at a later date?  There are two times where I feel we would need this.  
+
+q) I assume you will send me her results? 
+a) She will be able to view and print her results after using the ASI and OASI and at any later time.  She may also bring her access information with her and you can log in and view the results together then print, make .pdf's, what ever you need.
+
+Change page spaces available from 2-10 to 1-20 in settings.asp, page spacing drop down menus that adjust spacing on inventory results printing.  Helpful in getting the ASI banner to print at the top of a new page and not at the bottom of an earlier page.
+
+How to change the Order type of an existing order?  It cannot be changed, cancel the original order and create a new order.
+
+Ideally, all participants should sign something that says they give their
+group leader permission to read all of their data. I don't see why
+researchers shouldn't need the private/personal contact info on their
+participants, as far as I can see, although they may need the participants'
+email to communicate with them. 
+
+Executive coaches probably need the info, but their clients, too, should
+sign something giving them permission. Maybe we need to put something on the
+web that the participant checks saying s/he gives permission to the group
+leader/consultant/researcher access to his/her complete record. What do you
+think?
+
++++++++++++++++++++++++++++
+Good confirmation message:
+Thank you!
+Thank you for purchasing a Software995 license key. We appreciate your patronage and hope you enjoy using the software.
+Instructions have been sent to the email address submitted with your order. If you have not received a response within 30 minutes, please contact orders@software995.com. You (or your ISP) may have filtered our reponse.
+Please save your password and key in case you need it in the future. We update our keys regularly and do not keep old ones on file.
+Attention AOL and Hotmail users: AOL and Hotmail may mark our response as spam. Please check your bulk mail folder.
+
+
++++++++++++++++++++++++++++
+Policies
++++++++++++++++++++++++++++
+Term: Certified Practioners of the Achieving Styles Institute
+
+) Taking the ASI, duplicate submission policy:
+Keep the first record submitted (Only if complete - all 45 items + demog's) and delete the second. Do not save the second record unless the second record has been taken more than 1 month after the first one was taken.
+
+) User privacy for participants using and Inventory
+Personal data for participants is kept private from the group leader by default and will not be available to group leaders through the tools in the ASI Research Center
+The User Privacy setting in the log will make this information available to group leaders.
+A common use for this is to have it in the data file export tool.
+
+) If a researcher is allowed to view personal participant information the leader will have access to the ID#, first name, last name, email address, street address, city, state, zip code, country, and phone number
+
+
+Hello Barbara,
+>     ROI client,  Wendy E. Roberts, M.D., will be taking the ASI in the next week or so. 
+1) Will this person be part of group 301?
+2) Please always reference the appropriate group number when corresponding with the ASI.
+3) I will need the group number to verify that this individual may view their results online.
+> When you have the results please email me the polar graph and the analysis.  Thanks
+4) We have a new feature that allows results to be easily emailed when a participant views their results.
+5) Therefore, please instruct Wendy to email you a copy after she completes the ASI.
+6) At the bottom of the results page there is an area that allows an email address, subject and text to be entered.  Click the 'Email the Results' link to send the results to the desired email address. 
+
+
+FAQ> I was thinking, since I only did a sample my number may differ slightly from what you'll get when you run all the White vs. Black/African Americans
+As for this item, I'm not sure what our procedure will be.
+For now, since this is a sample of your group and not the whole group, I'll ask that you use the blank graph I sent you.
+I think requests like this will fall into the realm of items that researchers will prepare for themselves.
+
+7) The ASI technical training manual is available to people that have been trained in its use only.
+It is not available to anyone who has not been trained by the Achieving Styles Institute.
+
+Dear Sir or Madam:
+We regret that we do not sell the Test Manual to anyone who has not been trained in its use by the Achieving Styles Institute.
+Sincerely yours,
+Jean Lipman-Blumen
+
++++++++++++++++++++++++
+'Email address finder' tool
++++++++++++++++++++++++
+
+This new tool is available on any page that can be emailed to someone...pages like overlay graphs, the results, and the group summary report come to mind.
+
+So, if you log in to the research center as a group leader:
+http://www.achievingstyles.com/tools/account_login.asp
+u: tkeefe_2000@yahoo.com
+p: password
+
+..then click the 'Text group for Tamara' group listed in the 'Open groups' area.
+.... then click the 'View the Group 9715 Summary Report' link
+
+There are no records in your group so this report won't tell you much, but scroll to the bottom of the page and look at the section 'Enter a valid email address, alter the subject and enter any additional text then click here to email the report.'
+In the 'Email address' field your email address should be set as the default.  Click on the field name 'Email address' or on the little envelope icon to the right of the form field text box.
+These are links to the Email address finder and are available on any page that can be emailed.
+
+
+++++++++++++++++++++
+Personal Privacy inventory consent form
+++++++++++++++++++++
+Researchers do not need participant personal info.
+Most, but not all, consultants will want to see the personal info.
+Organizational analysis.
+
+
+++++++++++++++++++++
+Import .asi file into SPSS help
+++++++++++++
+Q: SPSS is having trouble finding the raw data .txt file.
+A: WHen the raw data file is created it is given the extension .asi and not .txt.
+There are two things that may help:
+1) When saving the raw data file from an email or web page use 'save as' and then rename the file to use a .txt file extension instead on the .asi extansion.
+The .asi file is actually a .txt file
+2) In SPSS, when attempting to import the file, make sure the 'display all files' option is selected in the 'files of type' drop down menu.
+
+
+
+++++++++++++++++++
+View graphs and results for a group leader
++++++++++++++++++=
+When a participant submits and inventory they are now emailed a 'confirmation' email from us telling them it was submitted properly.
+
+This email contains a link and instructions for participants to view their results.
+
+The confirmation email system has been updated to not provide the link if results viewing is not allowed.
+
+You will not automatically receive a copy from the ASI anymore but can access all the participants in your group through the ASI resource center (ASI RC).
+(An email with instructions on how to do this has been sent to you)
+
+5) After logging in to the ASI RC, under the 'Open groups' heading, click on '346        ROI Consulting Group Individual executive clients - LEAVE OPEN'
+
+6) This displays information about the group and provides links to common graphs for the group.
+
+7) Click the 'View the Group 346 Summary Report' link to display the report that was emailed to you.
+
+8) Click on the small graph icon or the printer icon on the right side of a persons name/email/phone number to display the graph or narrative results for that individual.
+
+9) Click on the persons name to display the details for that participant and there are also links to:
+View the polar graph and narrative text results for this profile
+or
+View the large polar graph for this profile
+
+
+++++++++++++++++++++
+Evolution of results
+++++++++++++++++++++
+There is a good chance the texts already exist.
+Initially we had two sets of narrative feedback. One for the ASI and one for the OASI.
+At some time we altered the OASI texts and changed all 'Organization' references to 'Group'.
+We are now using the altered OASI 'group' version for results with the OASI.
+We will look for an old version that is 'Organization' specific
+
+
++++++++++++++++++++++
+Procedure to update text on web pages
++++++++++++++++++++++
+Q: How to update the text on a web page?
+A: Please copy and paste the text (with no formatting if possible) into MS word or notepad twice.
+Paste it twice so that you can edit one version and also leave a copy of the original text.
+This allows the web designer to see exacly what original text is to be modified and to copy and paste the edited version into the web page.
+
+
+
++++++++++++++++++++++
+Training process
++++++++++++++++++++++
+
+ASI staff should go through Group Leader training first and display knowledge and understanding of all ASI Research Center tools.
+
+Must be able to offer help to group leaders so that group leaders can use the ASI Research Center tools more effectively.
+
+Must be able to provide guidance so that group leaders can use the online ASI help and instruction document(s) available.
+
+(May be needed to train group leaders in the future .....or this should maybe be another persons job...)
+
+
+Need to know:
+) Review, print, and file weekly ASI database activity report and know what each element on the report means
+
+) Use 'Data transfer tools' to backup the key ASI databases weekly. Print out and file copy of web page.
+
+
+
+1) How to assign a group request lead to a group leader.
+
+2) How to create a log entry from a group request lead.
+
+3) How to create a new log entry manually
+
+4) How to find and view a participants ASI, OASI or ASSET record.
+
+5) How to find a participants ASI ID# needed to log in and view results
+
+6) 
+ 
+1.  Add a new group leader and new group (if Kevin has a request between now
+     and the time he leaves for vacation, I will add the group with Kevin's oversight)
+2.  Assign a password for the group and generate an auto-confirmation e-mail to
+     the group leader
+3.  Close a group and advise the group leader how to access their data
+     (comma delimited file)
+4.  Use the navigation menu to query participants, groups, and leads
+
+++++++++++++++++++++++
+How to create an invoice to charge for a single ASI,OASI, or ASSET Instrument
+++++++++++++++++++++++
+The ASI deals with Group Leaders and not the general public so each order will be assigned to a specific group leader.  
+If a group leader is already in the ASI database then the order can be assigned to this group leader.
+If no group leader exists a new group leader account must be created first before an order can be created.
+
+1) Log in to the ASI admin area
+
+2) Click on the 'Group Leaders' heading to display the list of active group leaders.
+If the name of the group leader you will be billing is listed click on their name to view the details for that group leaders account.
+If the group leader you need to bill is not listed first search for this group leader because only ACTIVE group leaders are displayed on this page. 
+Scroll to the very bottom of the web page and look for the information like: Search  ( - Select a Field ) For: (       )  * Do the search
+(See kb/images/kb_text_search_info.gif)
+Select 'Name' from the Search: drop down menu then type the first or last name of the group leaders name into the For: text field then click the 'Do the search' link.
+If the Group Leader is not found try the search again and use only their first or last name.
+If no existing group leader account can be found then Create a new Group Leader Account first.
+Once the group leader you are looking for is in the system and can be located click on the group leaders name to view the details for their account.
+If the group leaders name had a line through it this means that the account for that group leader is currently in-active. An order can still be placed for an in-active group leader but the group leader will not display in the initial list of active group leaders when clicking the 'Group Leaders' heading.
+The Group Leader Management page that displays provides detailed information for this group leader.  On the right hand side of the screen are areas that display Groups, Group requests, the Order History and then Utilities.
+In the Order History section, click the 'Add a New Order' link next to the 'Order History' heading.
+Look up items and fill in any other available information for the order then click the 'Update and Review The Order' button.
+Selected items will be added to the order and the order costs will be calculated.  Review the order then click the 'Update And Save The Order' button.
+The order will be saved into the system and a copy of an invoice will be sent to the group leader.
+
+3) Record the payment when received.
+
+4) 
+
+
+
++++++++++++++++++
+Research center help
++++++++++++++++++
+
+> How do I view and print the results for group 775 for each person
+1) Log into the ASI Research Center ( lyn@warrenmorrisltd.com , missionoak )
+http://www.achievingstyles.com/tools/account_login.asp
+
+The main ASI Group Resource Center welcome screen will display.
+
+2a) In the 'Open Groups' area of the main welcome screen click on the group number 775 or the name David Volz Design DVD
+2b) You can also click on the Group 775 Details' link from the main ASI Research Center menu to display the group details.
+
+3) Since there are less than 3 females in your group graphs for females are not available at this time.
+
+4) Under the 'Group 775 Graphs' area of this page you can click on any 'sample' graph to display the current composite graph.
+Click on any 'Sample' graph image to generate a graph.
+At the bottom of each graph page there are options to email the graph or create a printer friendly version.
+
+5) Click on the Group 775 Details' link from the main ASI Research Center menu to return to the Group Details page.
+
+6) Click the  View the Group 775 Summary Report link to display the Group Summary Report.
+
+7) 6 Individual Inventory Records have been submitted for this group and are displayed.
+
+8) Click on the name of a participant to view more details about their inventory or click on the small 'graph' or 'printer' icon to directly display the graph or graph and narrative text results.
+
+One of your participants has opted to keep their personal contact information private from you. Please advise your participants that they should allow you to view their info if this applies to you.
+> group composite?
+9) Group composite graphs are available as described but group composite texts are not available at this time.
+
+Feel free to explore and experiment with all the links in the Research Center.
+
+
++++++++++++++++++
+Using the Admin>KB>Documents system
++++++++++++++++++
+All ASI documents ...like this one... should be uploaded to the KB>Documents system. This allows a one point storage system for the most current documents that should be used.
+Many of the documents in the system can also be accessed through the ASI Research Center for group leaders so this has also now become a great way to make information available to group leaders. (They can only see select document type categories)
+5) So log in to the ASI admin area using your login, click Knowledge Base, Click on ASI documents.
+Displayed are all documents currently in the system.
+Look to see if this document already exists. (It does not, but this is the procedure. Either update an existing record or upload a new one)  Maybe this list will make more sense if you review each document type category using the 'filter by' drop down options menu in the upper right side of the page?
+Click on 'Add a new ASI document', choose an appropriate document type category, enter a name for the file,  browse for the file on your computer, then click a 'Save Information' link on the page.
+
+
+++++++++++++++++++++++
+SPSS data reliability overview
+++++++++++++++++++++++
+The reliability scores are how well the 5 scores for each of the styles "hang together", if people are answering them in a way that seems like the 5 separate questions are really getting at the same imaginary style. So if I took the ASI and just put in random numbers for the 45 questions my reliability scores for each of the 9 styles, whether or not those 5 separate questions are really getting at one general idea, would be really horrible scores.
+A high reliability is a score of .80 or above this means that the questions individual look like they are really measuring one underlying idea. So the 5 questions regarding your competitive style are all being answered in a similar way. If I answered some of the questions associated with competitive with high scores and some of the questions with low scores I would have a low reliability score (.50 or below). That means that the 5 questions don't really look like they are answering the same thing.
+Researchers need to report reliability scores that were reported when the measure was established AND when they ran it with their group. They should be pretty much the same, that means the ASI still looks like its asking about 9 styles even with the group that the researcher was running.
+The reliabilities should be the same from the first time Jean created the measure and everyone that runs their own research because the scale is scientifically sound and reliable. BUT the reliability scores are dependent on the way each person answers the questions so there may be some variability. Maybe each of the 5 questions really ask about competitive style for people from Western civilization but what about individuals from Eastern civilizations or someone who is a martian or cats or whatever....do these questions still get at this idea of competitive style?
+
+http://en.wikipedia.org/wiki/Cronbach's_alpha
+
+The ASI can supply reliability measures for each of the nine styles on the ASI as an instrument. 
+This was done by Jean way back in the day when she first created the instrument.
+looking for the reliability measures for each of the nine styles for a specific group.
+This is a problem that is going to happen with every researcher that uses the instrument. 
+To be able to run the reliability measures she needs to know which question goes with which style.
+..Jean's secret recipe that she does not want to give out.
+It means that someone needs to do it for her. I don't know how Jean wants to handle this.
+Q: Would it be possible for the ASI to periodically create a reliability check on all our data and then say to a researcher 'We are providing the data to you and the reliability has been verified'? 
+A: Maybe. The formula SPSS uses to calculate reliability would be needed.
+
+Q: Do we let researchers download their groups in SPSS from the website?
+A: No. We are only providing a raw data .txt file at this time.  In the future we hope to export an actual .sav spss file.
+
+Q: Does someone within Jean's circle is going to have to run the reliability information 
+A: No, we can compute this using Cronbach's_alpha formula": http://en.wikipedia.org/wiki/Cronbach's_alpha
+
+For now, an ASI staff member will need to do this and then send the researcher the reliabilities when requested.
+
+
+There are 5 items for each scale randomly distributed throughout the instrument. 
+We can give her validity, reliability, etc. 
+We do not give information about which questions go with each style.
+
+Q: Can you explain what the data base I am getting from you includes?  
+A: We don't directly provide a database but we do provide a raw data file that can be imported into databases like Excel, Access or SPSS.
+There is a tool that allows a group leader to create a raw data file (A .txt file but with the extension .asi) that can be imported into SPSS.
+It is a comma separated text file that can be imported into Excel or Access as well.
+
+
+++++++++++++++++++++++
+SPSS reliability program
+++++++++++++++++++++++
+RELIABILITY
+  /VARIABLES=q01it1 q08it1 q17it1 q33it1 q43it1
+  /SCALE('Intrinsic Scale')  ALL/MODEL=ALPHA
+  /STATISTICS=SCALE .
+RELIABILITY
+  /VARIABLES=q04cd2 q11cd2 q14cd2 q22cd2 q37cd2
+  /SCALE('Competitive Scale')  ALL/MODEL=ALPHA
+  /STATISTICS=SCALE .
+RELIABILITY
+  /VARIABLES=q07pd3 q10pd3 q21pd3 q28pd3 q38pd3
+  /SCALE('Power Scale')  ALL/MODEL=ALPHA
+  /STATISTICS=SCALE .
+RELIABILITY
+  /VARIABLES=q06pi4 q13pi4 q27pi4 q30pi4 q39pi4
+  /SCALE('Personal Scale')  ALL/MODEL=ALPHA
+  /STATISTICS=SCALE .
+RELIABILITY
+  /VARIABLES=q02si5 q20si5 q26si5 q35si5 q40si5
+  /SCALE('Social Scale')  ALL/MODEL=ALPHA
+  /STATISTICS=SCALE .
+RELIABILITY
+  /VARIABLES=q05ei6 q18ei6 q25ei6 q31ei6 q44ei6
+  /SCALE('Entrusting Scale')  ALL/MODEL=ALPHA
+  /STATISTICS=SCALE .
+RELIABILITY
+  /VARIABLES=q09gr7 q15gr7 q24gr7 q36gr7 q45gr7
+  /SCALE('Collaborative Scale')  ALL/MODEL=ALPHA
+  /STATISTICS=SCALE .
+RELIABILITY
+  /VARIABLES=q03cr8 q16cr8 q23cr8 q34cr8 q41cr8
+  /SCALE('Contributory Scale')  ALL/MODEL=ALPHA
+  /STATISTICS=SCALE .
+RELIABILITY
+  /VARIABLES=q12vr9 q19vr9 q29vr9 q32vr9 q42vr9
+  /SCALE('Vicarious Scale')  ALL/MODEL=ALPHA
+  /STATISTICS=SCALE .
+
+
++++++++++++++++++++++++++
+5 minute call from participant in Yevettes leadership california group, her instructions on using the inventory were not clear. Section1, not much mention of section 2, and then section three. 
+This issue should be handled by the group leader.
+This participant said her group leader may not have taken the inventory.
+We should make it a requirement that all group leaders use the inventory so they know how it works and can handle questions like this and demonstrate to their participants they have knowledge of the instrument.
+
+++++++++++++++++++
+New items
+++++++++++++++++++
+1) Add new 'User privacy consent form.
+Personal data for participants is kept private from the group leader
+Include a 'Group Leader / Participant Privacy Consent Form' for participants to answer when taking an Inventory in the future.
+
+*********All group leaders will need to be advised of this update**********
+
+2) Research center features:
+Create a password protected 'ASI Research Center' for group leaders that allows a group leader to log in and view all groups assigned to them.
+A new Group Summary Report has been created and that allows group leaders to see who is in their groups at any time
+Access to raw data files at any time
+Access to composite graphs for their groups at any time
+Group participants can be emailed log in instructions.
+Group leaders can be emailed a formated instructional email.
+
+Developed a color coding system for ASI graphs.  There are 8 colors being used (ASI male, ASI female, OASI male, OASI female, ASI group composite, OASI group composite, DB composite, and ASSETs'
+Add a 'Polar Graph Colors' link to the kb/codes and conventions page to display sample color blocks of all currently used ASI graph colors.
+Updated overlay graph system to accept new color coding system
+
+An email can be automatically sent to a group leader when an inventory is submitted as part of their group
+Group record count summary added to submission confirmation email to a group leader
+Test for userPrivacy and personalPrivacy settings and create relevant messages in submission confirmation email to a group leader.
+
+Add digital medium order and invoice system.
+Credit card payments using PayPal sent to asiPaypal@AchievingStyles.com is accepted
+
+Add link on group summary report to display individual results and individual graphs on the group summary report for ASI group leaders based on the personalPrivacy setting
+
+Results can be emailed by a participant,group leader or ASI admin.
+Composite graphs can be emailed by a group leader or ASI admin..
+
++++++++++++++++++++
+To make group composite graphs
+++++++++++++++++++++
+
+Group Composite ID numbers are distinguished by letter codes and a group number.
+G = ASI group composite
+M = ASI male group composite
+F = ASI female group composite
+GO = OASI group composite
+MO = OASI male group composite
+FO = OASI female group composite
+
+Examples:
+436G is the group 436 ASI composite
+436GO is the group 436 OASI composite
+767F is the group 767 Female ASI composite
+9700MO is the group 9700 Male OASI composite
+
+There are two ways to display Group Composite graphs.
+
+1) Click on the composite record from the Group Details page.
+Find the group you wish to work with and 'View the Group Details'. 
+This page displays all available group log entry and participant information.
+If there are ASI, OASI, ASSET or custom records assigned to the group they will display on this page in 'blocks' for each Inventory type.
+At the bottom of the ASI and OASI blocks there will be information on the Group, Male, and Female composites including averages and standard deviations.
+Clicking the Inventory type (Female Composite) or the small graph icon to the very right side of the row will display the copmosite graph for that record.
+(Narrative texts for composites will be available soon)
+
+2) Use the direct graph tool and Group Composite ID 
+In the upper left corner of the admin area are three options that can be used 
+to search by Group code, Record ID#, or participant name.
+
+A Group Composite ID can be entered in the 'Record ID' search field option to directly display a graph of the requested Group Composite.
+
+
++++++++++++++++++++++++
+Announcing a great NEW feature for WHOIS users
+++++++++++++++++++++++++
+you can now start a WHOIS query directly in your browser!
+Use the format: www.networksolutions.com/whois/results.jsp?domain=netsol.com and you'll come directly to our results page. Stay tuned for more useful features coming soon to WHOIS!!!
+
++++++++++++++++++++++++++
+New group leaders
++++++++++++++++++++++++++++
+As group leaders and trainers are recruited we should add these people as group leaders to the system.
+That way when a request comes in we know that a person is already 'approved' as a group leader
+
+People that are not Certified Practitioners can always be encouraged to become ones so thats a good lead generating angle.
+
+Maybe we need to simply add new group leaders to the system as they are certified?
+This way if a person makes a request we can just look up to see if they are in the system, if they are we can set up the group immediately.  
+If not, we will need to open up a dialog with the person to learn more about them and their project. ....help them to become certified or use a company like Barbara Kaufmans.
+
+Q: Is it set up that no one can request a group unless they are logged in the Research Center?
+A: Anyone can request a group.  This puts the ASI in a consulting position to help people learn more about the ASI then.
+

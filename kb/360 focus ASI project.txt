@@ -1,0 +1,169 @@
+A new 'Group type' field has been added to the log entry management system.
+
+Select either 'Regular study group' or '360 Focus study group'
+If 360 Focus study group is selected, the settings controlling ASI, OASI, and ASSET inventories will be adjusted automatically so that only access to the ASI is allowed for the Focal Person and then access to the gender specific ASI versions for evaluators is allowed.
+THe first person to access a group set up a a focal group will be assumed to be the focal person.  It is important that the focal person submit the ASI as part of their group first.
+
+The following procedure should be observered when Focal Group types are used and administered:
+1) The group is set up as any other group would except the Group Type should be set to 'Focal Study Group'.  Results access may be allowed but will only apply to the focal person of the group. 360 evaluators are never given access to view any type of results.
+2) The instructions to administer and access codes for participants are emailed to the group leader.
+3) The group leader gives the focal person the access codes to submit the ASI
+* The focal person must be the first person to access the group and submit an inventory
+4) The focal person logs into the online inventory system and submits an ASI Inventory. This is a typical ASI inventory.
+5) An email notifying the group leader that the focal person has submitted an ASI is automatically created by the system and sent.
+6) If the focal person would like their results, the group leader should email them to the focal person.
+7) The system uses the first ASI submitted as the focal ASI and will automatically display modified gender specific ASI's to all subsequent participants, or evaluators, that log into the group. This is an automatic process and no setting change is needed.
+8) The group leader can now send the access codes to all evaluators that are part of the focus group.
+9) Participants that log into a Focus Group will be considered evaluators, and submit gender specific ASI's.
+
+All text for the 360 focus inventories will be in the English language only
+
+
+** Q: Should the results access be allowed for the focal person?
+A: Yes, for the focal ASI only, if the group leader requests it. 4/14/8
+
+** Q: Should the results access be allowed for other evaluator participants?
+A: NO.  4/14/8
+
+** Q: Add support to results.asp page to display a 360 focal group composite text and graph results for admins?
+A: ...currently no...This message currently appears:
+Composite graph and text results display error. 
+The proper LBL version could not be determined.
+
+
+**Q: No space for the evaluator inventories has been added under any 'Expected participants' areas of the admin area.
+Since 360 evaluator inventories are scored like ASI's, I was not sure how to treat these completely.
+As of now, where no distinct 'evaluator' field exists, the ASI count will be the 1 focal ASI + all evaluator inventories
+A: 
+
+** Q: Add 'Evaluator count' to study group request system?
+A: 
+
+** Q: Is the current 'ASI's' image OK on the admin/groups_display.asp and tools/reports_summary.asp pages when viewing a focal group? The focal person is an ASI
+Make new images/text_asi_360.gif, use text 'Focal ASI'
+A: 
+
+++++++++++++++++++++++++
+
+Texts used in referring to the 360 focus group system:
+1) Focal 360 ASI
+2) 360 Evaluator ASI
+3) Take the evaluator ASI
+4) female evaluator LBL version code = 13EF, male evaluator = 13EM
+
+Texts from individual pages used in referring to the 360 focus group system:
+1) info_group.asp page:
+
+a) first time log in to the group set up as a 360 study group type:
+<bold>
+Group 9718 is set up as a 360 focus group. 
+This inventory should be taken by the focal person
+
+b) Second and all subsequent log ins to the group set up as a 360 study group type:
+<bold>
+Group 9718 is set up as a 360 focus group.
+The focal person has submitted their inventory and this inventory will be a 360 focus group evaluator ASI inventory.
+
+2) instruments/confirm.asp page:
+Thank you for submitting your
+L-BL Achieving Styles 360 Evaluator Inventory.
+
+3) i/section3.asp page:
+Enter information in this section for yourself, not demographics describing the focal person.
+
+4) i/instruments.asp page:
+The L-BL Achieving Styles 360 Evaluator Inventory
+
+
+
+To do:
+
+f1) Make new 360 M/F ASI image: images/lbl_asi.gif. Update in:
+i/section1.asp ...done...4/23/8
+i/section1_process.asp ...done...4/23/8
+i/section3.asp...done...4/23/8
+admin/inventory_edit.asp...done...4/24/8
+
+f2) Use the groupTypeID to create more specific messages on these pages:
+- info_group.asp...done...4/23/8
+- section3.asp...done...4/23/8 ( Note about these demographics are about you, not the focal person)
+- process.asp...done...4/23/8...disable results access for evaluators 
+- instrument.asp ...done...4/23/8
+- email to group leader when an inventory is submitted...done...4/23/8
+- email to the participant if an email address was submitted...done...4/23/8
+- groups_display.asp...done...4/23/8
+- tools/reports_summary.asp...done...4/24/8
+
+f3) Update main RC summary report page to support the new 13em and 13ef lbl version designations
+...done...4/24/8
+
+f4) Update admin/log_display_content.asp page N and M/F counts when displaying a focus group.  Only the ASI is counted
+...done...4/24/8
+
+f5) Update tools/reports_summary.asp page to support evaluator group, male and female composites.
+...NO...composites are not currently displayed on the summary report..4/24/8
+
+f6) Make a new images/system/icon_system_13eg.gif image
+...done...4/24/8
+
+f10) Change lbl version codes 13rm and 13fm to 13em and 13ef
+...done...4/23/8
+
+f11) Make new images/text_360.gif image with white lettering on teal. 
+Use text 'Evaluators'
+...done...4/23/8
+
+f12) Update the 'active participants' line in the group summary on the 'open groups' page so that the ASI is counted and should always be one and 
+then add the Evaluator ASI record count
+...done...4/23/8
+
+f13) Look into polar graph colors on the kb/codes/polar graphs page
+...add graph type legend test to ssi/graph.asp file and do not use admin color settings
+...done...4/23/8
+
+f14) Update polar graph to support:
+- Focal ASI to an individual evaluators inventory
+...done...4/23/8
+- Focal ASI to a composite of all evaluator inventories
+...done...4/23/8
+- Focal ASI to a composite of all female evaluator inventories
+...done...4/23/8
+- Focal ASI to a composite of all male evaluator inventories
+...done...4/23/8
+
+f15) Update groups_display.asp page to support evaluator group, male and female composites.
+...done...4/23/8
+
+f16) Update groups_close.asp page tool to include evaluator records in a new order
+...done...4/24/8
+
+f17) Update recent.asp page to display evaluator record counts
+...done...4/24/8
+
+f18) Add 'focal group' search filter option to admin/log_display_content.asp page
+...done...4/24/8
+
+f19) Add link to kb/menu_log.asp page to 'View all Focus Groups'
+...done...4/24/8
+
+f20) Replace groupInfo.groupTypeID with orderTypeID in all pages.
+...done...4/24/8
+
+f21) Change log.mdb groupTypes.groupTypeName field name to groupType
+...done...4/24/8
+
+f22) Update Resource Center participant details page (group_user_edit.asp) to support new evaluator inventories.
+Do not allow link to text results for evaluator records
+....done...4/24/8
+
+f23) Update tools/account.asp Open Groups area to include evaluators in 'actual count'
+....done...4/24/8
+
+f24) Add Actual evaluators count and 'This is a 360 focus group' note to /tools/group_menu.asp page
+....done...4/24/8
+
+f25) Add auto-graphing support for 13E inventories to RC /tools/group_menu.asp page 
+...support male comp, female comp, and male/female evaluator overlay
+....done...4/24/8
+
+f26) 

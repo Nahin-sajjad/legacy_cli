@@ -1,0 +1,263 @@
+ASI been done list 3/31/2007:
+
+7) Add 5 additional articles to articles section and link to book_toxic_leaders.asp
+...done...2/20/7
+2006 Lipman-Blumen, Jean. “The Entertaining Leader, the Intoxicated Follower,” Leader to Leader, Vol. 41, Summer, pp. 66-70.
+Forthcoming      Lipman-Blumen, Jean. “Toxic Leadership,” Encyclopedia of Executive Governance.
+...done...2/20/7
+2006 Lipman-Blumen, Jean. “Toxic Leadership,” Encyclopedia of Career Development, May.
+...done...2/20/7
+2005 Lipman-Blumen, Jean. “Toxic Leadership: When Grand Illusions Masquerade as Noble Visions,” Leader to Leader, Vol. 36, Spring, pp. 29-36.
+...done...2/20/7
+2005 Lipman-Blumen, Jean. “The Allure of Toxic Leaders: Why Followers Rarely Escape Their Clutches or The Paradox of Toxic Leadership,” Ivey Business Journal, January/February.
+http://www.iveybusinessjournal.com/view_article.asp?intArticle_ID=533
+...done...2/20/7
+
+15b) Add email to> feature to allow graphs to be emailed
+...done...
+	
+21) Develop and add a navigation menu to all main site pages.
+...done..2/18/7
+
+37) Should section 3 citizenship be set by default from section 1?
+...no...2/16/7.
+
+51) Think about group composite and standard deviation information. 
+Since this info is calculated from existing data stored in the db does this information need to be stored in the db?  should it just be calculated when needed? Should this info be added to the composites.mdb database?
+It is nice to be able to type in 836C for a group composite sometimes.
+It could just calculate though based on group#, type. Example: 9700G for group 9700 group composite.
+...done... 2/7/7  System now calculates SD on-the-fly
+
+70a) Update database report reports_db_instruments.asp. Remove old composites table features.
+...done..3/1/7
+
+70b) Update database report reports_db_admin.asp. Move documents table review to reports_db_admin.asp.
+...done..3/1/7
+
+79) Add orders and billing system to the ASI.
+...done... Order #1 sent 3/1/2007
+
+80) Add Inventory Rate, Invoice Date, invoice# and invoice total from Heathers Excel sheet to the log
+...done..2/8/7
+
+82) Add acceptEmails t/f field to log.info table to allow enable/disable of automatic emails.
+...done.. acceptEmails  and acceptNotices in new records.mdb account table being used.  2/7/7
+
+90) Look into 69 records with no 45 inventory scores. ID#'s
+...done..2/7/7  Records were input by an admin and used the 9 style scores and not 45 raw questions.
+
+114) Add seminar request counting to the stats tracker system
+...no.  2/20/7
+
+133a) Add sort by date, last name feature to group summary report
+...done...3/9/7
+
+133b) Add include ID & personal info feature to group summary report
+..done... 2/10/7
+
+142) Add a 'User privacy: Yes, Personal data for participants is kept private from the group leader' field to group log that allows leaders to view participants data option
+..done...2/22/7
+
+137) Add 'Group Summary Reports' for Open Groups link/drop down menu select to a/reports.asp page
+..done...3/1/7
+
+138) Send a confirmation email to people who complete the ASI, or OASI that contains their login info needed to view results at a later time.
+...done.. 2/20/7
+
+152) A new system will be developed to email group participants log in instructions. The current system requires that a person manually enter information in a .pdf template then email it to the group leader to distribute.
+The new system should email the group leader a formated instruction email
+...or current system now uses a simple email with the codes with links in the email to detailed instructions.
+...done... 2/6/7
+
+155) Develop Research Center Graphs area
+..done..2/2/7
+
+156) Develop a color coding system for graphs for ASI's, OASI's, Group Composites, M/F composites?
+...done.2/22/7
+
+156b) Add a 'Polar Graph Colors' link to the kb/codes and conventions page to diplay sample color blocks of all currently used ASI graph colors.
+...done...2/22/7
+
+157) Add the ability for a group to be re-assigned to a different group leader using the admin/log_edit and log_update.asp system.
+Allow the group leader for a group log entry to be selected from a drop down menu displaying all currently ACTIVE group leaders.
+...done..2/23/7
+
+158) Update overlay graph system to accept new coding system from the nav menu form.  Uses groupCode, lbl version now not the composite ID. (9700G not 233c)
+...done.. 2/8/7
+
+160) Remove obsolete composites_group.asp and composites_group_build.asp pages
+...done. 2/6/7
+
+161) Remove createComposite() function from display_style_scores and assocated pages?
+...done..2/5/7
+
+165) Add acceptSubs t/f field to email group leader when an inventory is submitted. Add to log info table and log system and i/process.asp
+...done..2/6/7
+
+169) Add Researcher type drop down select (groupTypeID) to admin/leaders_edit.asp and leaders_update.asp system.
+...done..3/1/2007
+
+170a) Add routine to orders_edit to look for all digital medium products and note on invoice.
+...done...2/15/7
+
+172) If an order has shipped or been paid for that status info now appears 'within' the bottom part of the invoice and displayed on the 'printer friendly version' also.
+..done.  2/13/7
+
+173) Add order save system to group_request_submit to create and order record when a request is made.
+..done...
+
+173b) Update order save system to not save order and then feed person to cart system to complete the order
+...done.  2/22/7
+
+176) Include a 'Group Leader / Participant Privacy Consent Form' for participants to answer when taking an Inventory in the future.
+...done..3/9/7
+
+174) Add feature to group_request form and system to look up the persons name and email address and have them log in.
+...done 2/13/7
+
+177) Add 'Reverse graph order' feature to graph_setup_overlay.asp that will switch which graph is 'in front' of the other
+...done  2/19/7
+
+178) Add new 'Reverse the graph order' feature to the graph_setup_overlay.asp page. This will 'flip' which graph is in front of the other.
+...done...2/16/7
+
+179) Add Gender, Age, and Edu. to all single ASI and OASI graphs? ...yes...will try out
+...done...2/21/7
+
+180) Update sub displayScores () to be function displayScores(subWidth) and create html as the output
+...done.. 2/20/7
+
+181) Redevelop the 'Inventories' Section and add -sub-category navigation.
+...done...2/21/7
+
+185) Convert the graph and graph overlay routine to be used as functions that draw the graph and return the image name for the graph.
+...done...2/22/7
+
+186) Create 'blocks' for the legend on graph and graph overlay pages to display and embed in email.
+..done...2/22/7
+
+187) Update the file name creation routine for polar graph images by adding a 4 digit random letter sequence.
+This will create unique file names for each image generated by the system and should end browser caching images that occur.
+...done...2/21/7
+
+192) Set up paypal account
+...done.  3/1/7
+
+194) Add 'Email' option (#6) to Order Type on a/orders_edit.asp
+...done.  3/1/7
+
+195) Change group type name 'Student Researcher' to 'Students'
+...done..3/1/7
+
+193) Integrate paypal payment system
+..done...3/8/7
+
+197) Add link to Blog: http://connectiveera.blogspot.com/ by Authors: David Chu, Lawrence Hahn, Christy Miller, and Lucia Soh.
+..done.. 3/1/7
+
+198) Save seminar requests to accounts leads system
+..done...3/1/7
+
+199) Add new seminarInfo table to records.mdb with fields: ID, occupation, seminarDate, contactMethod, seminarType1, seminarType2, seminarType3, seminarType4, seminarType5
+..done...3/1/7
+
+175) Add 'task' feature from tools/account_login.asp to account_login_help.asp also and pass back to account_login.asp
+...done...2/13/7
+
+203) Update 'What the results look like' page to include 'snapshot' images of the results.
+http://www.achievingstyles.com/asi/instrument_results.asp
+..done.. 3.7.7
+
+204) Add new 'How to view the results' page
+http://www.achievingstyles.com/asi/instrument_results_view.asp
+..done.. 3.7.7
+
+205) Add new 'Request an ASI ID# to view results from the Institute' page and system to allow participant to request their own ASI ID#
+http://www.achievingstyles.com/asi/instrument_results_id.asp
+..done.. 3.7.7
+
+206) Update emailer_address_find.asp. Do not allow members to see admin emails, but allow other group leaders to display.
+..done.. 3.7.7
+
+207) Add feature for results.asp email address finder to display a group leaders email if a resultsAccess user is logged in.
+..done.. 3.7.7
+
+211) Add personalPrivacy field to admin/inventory_edit.asp and _update.asp pages
+...done..3/9/7
+
+218) Add records.mdb to database backup tool utility
+...done..3/9/7
+
+219) Add support to search option for admin nav recordID search to create group composite graphs. Eaxmple:  graphs like 9700F and 436MO.
+...done..3/9/7
+
+220) Add 'Participant requested privacy' check to functions_spss.asp so exported datafiles respect the privacy setting.
+NO ADMIN OVERRIDE
+...done... 3/9/7
+
+184) Add group recalc to inventory_update.asp to recalc group in case age, sex or edu has been changed.
+...done..
+
+148) Link users name in tools/report_groups_summary.asp to go to new user_edit.asp page if userPrivacy = false
+This will display more details about the record to the group leader. 
+In the future some editing may be allowed like for the email address.
+....done..3/11/7  display mini-graph as well and links to big graph and results.
+
+208) Add link to display results and individual graph to group summary report for ASI group leaders based on personalPrivacy setting
+....done..3/11/7
+
+115) Update stats tracker to have another count of visits, as well, by each year, when viewing past years.
+...done..3/12/7
+
+11) Count all inventory (ASI/OASI/ASSET) submissions using the stats system.
+..done...3/12/7
+Updated asset/asset_finish.asp, instruments/process.asp, admin/inventory_update.asp and admin/asset_update.asp pages.
+
+208) Develop a color coding system for ASI graphs.  There are 8 colors being used (ASI male, ASI female, OASI male, OASI female, ASI group composite, OASI group composite, DB composite, and ASSETs'
+...done..2/22/2007
+
+222) Add ASI color chart to KB/codes and conventions page.
+...done..2/22/2007
+
+223) Update graphs, graphs overlay and results pages to create graphs using new color coding system.
+...done..2/22/2007
+
+139a) Add group leader validation to tools/reports_groups_summary.asp
+...done..3/12/2007
+
+139b) Add group leader validation to tools/graph_setup.asp
+...done..3/12/2007
+
+139c) Add group leader validation to tools/graph_setup_overlay.asp
+...done..3/12/2007
+
+139d) Add group leader validation to instruments/results.asp
+...done..3/12/2007
+
+224) Add 'Printer friendly version' to admin/reports_db_activity.asp page
+...done..3/12/7
+
+225) Test for userPrivacy and personalPrivacy settings and update messages in submission confirmation email to a group leader.
+...done 3/27/7
+
+226) Add group record count summary to submission confirmation email to a group leader
+...done 3/27/7
+
+227) Add 'Participants in this group are / are not allowed to view their results online' message to submission confirmation email to a group leader.
+...done.  3/27/7
+
+228) Create a test matrix for inventory submissions using resultsAccess, userPrivacy and personalPrivacy variable and submit a test for each of the 8 variable combinations and review the participant and groups leader submission confirmation emails.
+...done...3/27/7
+
+230) Remove the 'group details', close group and email group summary report links from group summary report that is emailed to leaders.
+Only leave the ASI research Center link.
+..done..3/20/7
+
+231) Remove links to .pdf help documents on 'Using an Inventory online as part of group' email and add a link to the web based help.
+..done..3/20/7
+
+232) Replace all links to .pdf help documents on Using an Inventory with a link to the online help.
+..done..3/20/7
+
+237) Add space after icon in Research Center Intranet link on a/leaders_edit.asp page.
+..done..3/20/7

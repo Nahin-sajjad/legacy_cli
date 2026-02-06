@@ -1,0 +1,123 @@
+ASI been done 1/10/2009
+
+
+55) Add search features to kb/
+...done..10/17/7
+
+246a) Add option to Admin group close tool:
+Yes, email a 'This group has closed' email to (group leader name)
+....done....??????
+
+246bb) Temporarily remove option from Admin group close tool: 
+Yes, include information and links on graphs available for group ???? in the email
+The option was displayed on the page but the function is not available
+...done...12/16/8
+
+246c) Add option to Admin group close tool:
+Create and email an order
+....done....??????
+
+236) Add feature to i/results.asp to display composite results with narrative text also.
+ ....done 10/10/2007
+
+241) Replace Connective Edge book order count on admin/stats.asp system with group request counter.
+....done...????
+
+241) Replace group request counter on admin/stats.asp system with orders/invoices
+....done....12/16/8
+
+256) a faxing feature thats pretty cool.
+If we need to fax more in the future we can consider adding this
+feature. Its pretty neat and only cost 10 cents per page..
+6/6/7...code added to order_display but commented out for now.
+
+276) Add helper text to CPRC COntact Information (tools/account_edit.asp) page:
+This password is used to access the ASI Certified Practitioners' Resource Center.
+It is different than the password used by participants using an inventory online.
+....done...12/16/8
+
+285) Add character counter to 'comments' field on admin Order management (admin/orders_edit.asp) page.
+Only 250 characters can be saved in the database for the comments.  If comments longer than 250 charaters were entered only the first 250 would be saved and the rest discarded.
+This tool only allows 250 characters to be entered and displays how much room is available for comments to the Administrator.
+...done...12/16/8
+
+293) On the ASI Inventory results (instruments/results.asp) page this heading is used:
+'The following styles are the ones you tend to use most frequently:'
+If there is only a single dominant style then the statement (IS/ARE) will be replaced with:
+“The following style is the one you tend to use most frequently"
+Also update the text for OASI, ASSET, Group composite and Database composite results
+....done...12/16/8
+
+356) Add link to Admin. Inventories: ASSET management (admin/asset_edit.asp) page that goes to the ASSET narrative results page
+'View the narrative text and graph'
+...done...12/16/8
+
+354) Update legend image on stats.asp page to include new green inventories stat.
+...done...12/16/8
+
+355) Add notes to stats.asp:
+*  Orders entered into the ASI online invoicing system and
+   Inventories submitted by participants or entered by administrators are counted.
+   Cancelled orders and deleted inventories do not effect these statistics.
+ 
+** If a number in black appears on the bottom line for a month in the chart,
+   this displays the website visitor to inventory submission ratio.
+...done...12/16/8
+
+305) Update documents system:
+If editing an existing document to update the description for example, jScript validation is looking for a new document name.
+ ....done 10/4/7
+
+323) Add 'wire transfer' payment type option. payMethodID 6=Wire transfer
+0=n/a,1=check,2=paypal,3=credit card, 4=cash, 5=other
+++++ #6 was in the db and displaying on the admin/orders_edit.asp page but not the 'quick-pay' pop up window pay page.
+Added: <option value="6">Bank wire</option> to admin/orders_pay.asp page
+...done 10/17/7 
+
+325) Update pricing guide to reflect current group types and rates.
+http://www.achievingstyles.com/documents/ASI_Pricing.pdf
+...done...?????
+
+326) Completely remove results.asp page page1space and page2space variables from:
+- admin/settings.asp ....done 10/10/7
+- instruments/results.asp ....done 10/10/7
+- settings.mdb database ...done  ?????
+
+327) Should the 9 scores and averages be available to group leaders logged into the CRC?
+(Like on the admin area pages?)....yes..works now..
+
+328) Review the wording of the ASSET narrative text results.
+ ...done  ?????
+
+329) Review the wording of the group composite / OASI narrative text results.
+ ...done  ?????
+
+331) Remove SPSS links from resource center nav
+....done..11/13/7
+
+332) Remove some SPSS and codes links from codes and conventions page
+....done..11/13/7
+
++++++++++++++
+Email Jean about:
+
+356) On section 3, demographics, add another focal group test and display a message at the top of the page that says 'Please note that the information you provide in this section
+should pertain to yourself, not the focal person.'
+....done...????
+
+348) Look into ASSET comparrison tool routine - formatNumber() error, and remove SQL display
+....cannot duplicate...fixed????
+
+357) Add DB composites results Icon and link to the DB compostites listed in the group summary report (tools/reports_group_summary.asp?gc=9700)
+...done...12/16/8
+
+351) Fix bug on page: /tools/reports_group_summary.asp?gc=9700
+Links to Asset and Group composite record names create an error in /tools/group_user_edit.asp?ID=25
+Update function createBlock() to add a 'A' or 'C' to the ID#
+...done...12/16/8
+
+358) Review to-do list and verify all projects are clearly stated and verify if any projects have been done already
+...done...12/16/8
+
+
+

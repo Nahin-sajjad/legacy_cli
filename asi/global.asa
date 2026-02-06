@@ -1,0 +1,283 @@
+<SCRIPT LANGUAGE=VBScript RUNAT=Server>
+
+'	4/20/1
+
+'	Pages affected by session("onWeb"): false=local, true=web viewing
+'		instruments/process.asp - send email uses MS CDO email system
+'		admin/asset_comparison.asp - aspImage
+'		admin/asset_edit.asp - aspImage
+'		admin/composites_db_edit.asp - aspImage
+'		admin/inventory_edit.asp - aspImage
+'		instruments/results - aspImage - Component by Server Objects - Must be installed on server
+'		tools/graph_setup.asp - aspImage
+'		tools/graph_setup_overlay.asp - aspImage
+
+	sub session_OnStart
+		session.Timeout = 240
+		session("onWeb") = true ' set to true when uploading to web
+		application("siteDown") = false' true ' use for maintenance
+
+'		+++++++++++++++++++++++++++++++++++++
+'		+++++	Stats tracker component	+++++
+'		+++++	ver 4.0 : 3/6/2006 : Visitor & two other records tracking + past year display
+
+
+'jw		statsPath = "D:\InetPub\vhosts\connectiveleadership.com\migrate.connectiveleadership.com\_private\stats.mdb" ' hard code database location ' local
+'jw		if session("onWeb") then statsPath = "D:\InetPub\vhosts\connectiveleadership.com\migrate.connectiveleadership.com\_private\stats.mdb" ' web server
+		statsPath = Server.MapPath("/_private/stats.mdb") 'jw
+		
+'		statsConn = "Provider=Microsoft.Jet.OLEDB.4.0;" & "Data Source=" & statsPath & ";"
+'		++++++++++++++MYSQL connection++++++++++++++++++++
+		sPort="3306"
+		sServer="localhost"
+		sUser="connectiveleader"
+		sPassword="c^C3safGTssS3GC3"
+		sDriver="{MySQL ODBC 5.3 ANSI Driver}"
+		statsConn = "Driver=" & sDriver & ";Server=" & sServer & ";Port=" & sPort & ";Database=" & "stats" & ";UID=" & sUser & ";PWD=" & sPassword & ";Option=3;"
+
+		Set rsDB = Server.CreateObject("ADODB.Recordset")
+		Set rsDB2 = Server.CreateObject("ADODB.Recordset")
+		
+		theDate = date()
+		
+'		+++++	Get current stat info
+		SQL = "SELECT stats.* FROM stats WHERE ID=1"
+		rsDB.Open SQL,statsConn,1,3
+		if not rsDB.BOF and not rsDB.EOF then
+			startDate = rsDB("startDate")
+			currentDate = rsDB("currentDate")
+			totalVisits = rsDB("totalVisits")
+			totalRecord1 = rsDB("totalRecord1")
+			totalRecord2 = rsDB("totalRecord2")
+		end if
+
+'		+++++	Initilize/reformat fields if needed
+		if not isDate(startDate) then startDate = theDate
+		if not isDate(currentDate) then currentDate = theDate
+		if not isNumeric(totalVisits) then totalVisits = 0
+		if not isNumeric(totalRecord1) then totalRecord1 = 0
+		if not isNumeric(totalRecord2) then totalRecord2 = 0
+
+'		+++++	Is this a new month?		
+		if month(theDate) <> month(currentDate) or startDate = "1/1/2000" then' new month or first time used
+			rsDB2.Open "monthlyData",statsConn, 1,3
+			rsDB2.AddNew
+			rsDB2("visits") = 0 ' monthly visits
+			rsDB2("record1") = 0 ' monthly requests
+			rsDB2("record2") = 0 ' monthly requests2
+			rsDB2("statDate") = dateSerial(year(theDate),month(theDate),1)
+			rsDB2.Update
+			rsDB2.Close
+		end if
+		
+'		+++++	Update total visit count
+		if not rsDB.BOF and not rsDB.EOF then ' Record open, write data
+			if startDate = "1/1/2000" then startDate = theDate
+			rsDB("startDate") = startDate
+			rsDB("currentDate") = theDate
+			rsDB("totalVisits") = totalVisits + 1
+			rsDB("totalRecord1") = totalRecord1
+			rsDB("totalRecord2") = totalRecord2
+			rsDB.Update
+			else ' No record with ID=1, add the record and data,
+				rsDB.close
+				rsDB.Open "stats",statsConn, 1,3
+				rsDB.AddNew
+				rsDB("ID") = 1
+				rsDB("startDate") = theDate
+				rsDB("currentDate") = theDate
+				rsDB("totalVisits") = 1
+				rsDB("totalRecord1") = 0
+				rsDB("totalRecord2") = 0
+				rsDB.Update
+		end if
+		rsDB.Close
+		
+'		+++++	Update unique visitor count
+		SQL = "SELECT visits FROM monthlyData WHERE statDate=#" & month(theDate) & "/1/" & year(theDate) & "#"
+		rsDB2.Open SQL,statsConn,1,3
+		if not rsDB2.BOF and not rsDB2.EOF then
+			rsDB2("visits") = rsDB2("visits") + 1
+			rsDB2.Update
+		end if
+		rsDB2.Close
+
+		Set rsDB = Nothing
+		Set rsDB2 = nothing
+
+'		+++++	End stats tracker component	+++++
+'		+++++++++++++++++++++++++++++++++++++++++
+		
+'		+++++	Admin area vars
+		session("adminID") = 0 ' Company access levels
+		session("adminFullName") = ""
+		session("translationAccess") = false ' low level clearance (language translations)
+		session("passAccess") = false ' low level clearance
+		session("adminAccess") = false ' mid level clearance
+		session("webMasterAccess") = false ' high level clearance
+		session("searchField") = ""
+		session("searchText") = ""
+		session("searchFilter") = ""
+		session("sortBy") = ""
+		session("lowHigh") = ""
+		session("recordsPerPage") = 30' records per page on admin screens			
+		session("menuTree") = ":" ' 5/8/2004 - structure of nav.asp menu
+		
+		session("translatorYear") = cStr(year(date()))
+		session("administratorYear") = cStr(year(date()))
+		session("instrumentYear") = cStr(year(date()))
+		session("logYear") = cStr(year(date()))
+		session("documentYear") = cStr(year(date()))
+		session("linkYear") = cStr(year(date()))
+		session("leadYear") = cStr(year(date()))
+		session("memberYear") = cStr(year(date()))
+		session("leaderYear") = cStr(year(date()))
+		session("orderYear") = cStr(year(date()))
+		session("productYear") = cStr(year(date()))
+		
+'		+++++	Shopping cart vars
+		session("cartSummaryHtml") = "The cart is empty"
+		session("orderSaved") = false
+		
+		session("cartItem") = 0 ' how many items in the cart
+		for c = 1 to application("maxQty")
+			session("itemID" & c ) = ""
+			session("itemNum" & c ) = ""
+			session("itemName" & c ) = ""
+			session("itemQ" & c ) = 0
+			session("itemPrice" & c ) = 0
+		next
+
+'		+++++	Customer order system vars
+'		Vars from shipping_edit screen used by the invoice systems
+		session("shipMethodID") = 2 ' ups ground default
+		session("poNum") = ""
+		session("comments") = "" ' order comments
+
+'		+++++	Customer / group leader Intranet vars
+		session("memberID") = 0 ' Resource Center & cart system
+		session("memberAccess") = false
+		session("memberName") = ""
+		session("accountType") = 0
+		session("orderTypeID") = 0
+		
+		session("memberGroupCode") = 0
+		session("groupMenuHtml") = ""
+		
+'		ASI specific vars
+		session("overlayRecord1") = ""
+		session("overlayRecord2") = ""
+		
+		session("groupCode") = 0
+		session("groupName") = ""
+		session("asiAllowed") = false ' access to use an ASI inventory
+		session("oasiAllowed") = false ' access to use an OASI inventory
+		session("assetAllowed") = false ' access to use an ASSET inventory
+		session("groupTypeID") = 0 ' 1=regular study group, 2=360 focus group
+		
+'		ASI ASSET vars		
+		for c = 1 to 6
+			Session("asset" & c) = ""
+		next
+	
+'		ASI L-BL Inventory vars
+		session("language") = "usa" ' default, Matches folder name for foreign language images
+		session("lblVersion") = "" ' 13R, 13O, 13A
+		session("section1OK") = false
+		session("section2OK") = false
+		session("section2") = ""
+		session("section2index") = 0
+		for c = 1 to 9
+			session("section2batch" & c) = ""
+		next
+		
+		session("asiID") = 0 ' ASI ID# for inventories
+		session("resultsAccess") = false ' access to view inventory results after submission
+	
+		session("invDate") = ""
+		session("invTitle") = ""
+		session("invFirstName") = ""
+		session("invLastName") = ""
+		session("invAddress") = ""
+		session("invAddress2") = ""
+		session("invCity") = ""
+		session("invState") = ""
+		session("invZip") = ""
+		session("invCountry") = 840
+		session("invPhone") = ""
+		session("invEmail") = ""
+
+		session("lblStart") = 0
+		
+		session("showGovOnly") = false ' 8/13/2003 - for SOC and NAICS lookup utilities
+		session("showAllSOC") = false ' 10/22/2003 - used in admin area to view all codes
+		
+		session("deleteActive") = false ' 5/8/2004 - allow record delete in admin area
+		
+	end sub
+	
+	sub application_onstart
+		Application("domainName") = "connectiveleadership.com"
+	'	Application("mainEmail") = "leadership@connectiveleadership.com" ' changed 1/30/7 due to spam
+		application("mainEmail") = "cli@connectiveleadership.com"
+		application("mainEmail2") = "cli@connectiveleadership.com"
+		application("adminEmail") = "tech@connectiveleadership.com"
+		application("orderEmail") = "finance@connectiveleadership.com"
+'		application("assistantEmail") = "vangie@connectiveleadership.com"
+		application("auxEmail") = "stephanie.glassburn@cgu.edu"
+		
+		application("contactCookie") = "asiContactInfo"' stores admin and customer login userName
+		Application("companyName") = "Connective Leadership Institute"
+		Application("companyAddress") = "1520 East California Blvd."
+		Application("cityStateZip") = "Pasadena, California 91106"
+		Application("phoneNum") = "+1-626-584-5800"
+		application("phoneNumTollFree") = ""
+		Application("faxNum") = "+1-626-584-9500"
+		application("baseTitle") = "CLI: The Connective Leadership Institute : "
+		application("companyInitials") = "CLI"
+		
+		application("orderMinimum") = 0 ' order total minimum
+		application("itemsPerPage") = 15 ' number of products listed per page on cart screens
+		application("stockSystem") = "noTrack" '  noTrack = stock not tracked : track = stock tracked
+		application("shippingSystem") = "flatFee" '  flatFee = each item has its own ship cost : weight = total item weights then calculate : perItem = base rate + fee per item
+'		set shippingSystem only upon site startup - if changed all orders will attempt to update if modified
+		application("shipInternational") = true ' Allow international shipping?  Used by country related functions
+		application("domesticShipCountry") = "United States"
+		application("domesticShipCode") = 840 ' 840=USA  Used by country related functions
+		application("salesTax") = 0 ' 8.25 for Pasadena
+		application("salesTaxState") = "California"
+		application("salesTaxStateShort") = "CA"		
+		
+		application("cartFolder") = "tools"
+		application("cartImagesFolder") = "tools/images/products"
+		application("cartSize") = 20 ' number of items that will fit in the shopping cart
+		application("maxQty") = 99 ' max. quantity in quantity select drop down menu		
+		
+		application("generatedFilesFolder") = "generated" ' files used in html menus, item summary, item details 
+		application("itemDisplayFolder") = "generated" ' all search optimized static generated .asp item pages
+		application("itemListsFolder") = "generated" ' _index.asp, category, supplier, man, dep pages
+'		application("templatesFolder") = "templates"
+		
+		application("emailerFolder") = "emailer"
+		application("documentsFolder") = "documents"
+		application("graphFolder") = "tools" ' graphing tools, not location of gif's		
+		
+		application("graphColorAsiM") = "0099FF" ' 2/21/7
+		application("graphColorAsiF") = "CC0033" ' 2/21/7
+		application("graphColorOasiM") = "000099" ' "99CC33" ' 2/21/7
+		application("graphColorOasiF") = "990033" ' 2/21/7
+		application("graphColorAsset") = "CC9900" ' "996633" ' 2/21/7
+		application("graphColorComposite") = "CCCCCC" ' 2/21/7
+		application("graphColorAsiComp") = "CCCCCC" ' 2/21/7
+		application("graphColorOasiComp") = "999999" ' 2/21/7
+		application("graphColorDefault") = "00CC00" ' green
+		
+		application("graphColor360") = "336666" ' 4/23/8
+		application("graphColor360M") = "336666" ' 4/9/8
+		application("graphColor360F") = "336666" ' 4/9/8
+		
+		application("webmasterLink") = "<a href='/asi/cli_info.asp' class='linkMed'>contact us</a>"
+
+	end sub
+	
+</SCRIPT>

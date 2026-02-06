@@ -1,0 +1,103 @@
+ASI been done list 10/18/2006:
+
+1) Add cookie to save last used group # or record in asi admin area.
+
+2c) Make a routine so a .txt file record on the web server whenever any records are deleted from the database.
+
+10a) Look at database records stats.
+When I downloaded the entire ASI database into an SPSS file I noticed that 2,200 participants data transferred over that had NO group or ID associated with their data. 
+Hmm, damn.  Well....ok weird.
+10b) First, I checked and all records in the database are properly assigned an ID# and group code.
+however..
+10c) The data is saved in 4 different tables within the database and each table has a different number of records in it...ideally there should be the same number of records in each table.  
+contact: 24,081
+userInfo: 24,074
+demog: 23,431
+inventory: 23,436
+So this should be fixed.
+...done.
+
+12) Add existing inventory numbers to tools> db stats page
+..done.
+
+13) Add a system to create a weekly report that can be filed with the ASI:
+New entries:
+total entries:
+...done.
+
+14) Add scheduled tack to recalulate db.  admin/tools_recalc.asp
+...done.
+
+15) On admin/kb/documents.asp docs system display page
+Change doc name link from _edit.asp to document - Change 'view doc' link to 'Edit doc'.
+...done.
+
+17) Look into an fix Standard Deviation calculation routine
+...done.
+
+18)  ASI inventory Section2 radio buttons for Never-Always scale not laying out in FireFox browser.
+...fixed.
+
+25) Update admin log display page to use new search features.
+.. done..
+
+26) Add message system to admin/groups_display.asp?groupCode=751 and admin/composites_db_build.asp?groupCode=751&groupType=Group
+...done.
+
+28) Fix http://spring420/achievingstyles/images/lbl_asi.gif image url on /admin/record_edit.asp?ID=24811 page
+..done.
+
+29) Replace two Null values for 2 cMean values in 2 records from Kevin Schneider with 0
+..done..
+
+30) Update admin full name search to search firstName and LastName if a full name is entered.
+...done. Page updated to component version 2.0
+
+31) Update graphPath and imagePath vars in ssi/graph.asp and ssi/graph_compare.asp to use mapPath()
+..done..
+
+32) Move admin/kb/ folder to root kb/ folder
+...done.
+
+33) Major revision/upgrade
+33a) Re-organize ssi/ and images/ folder system up use single root ssi/ and images/ folders
+..done..
+33b) Upgrade db standards to recent systems - add dateAdded and activeRecord fields
+..done.
+33c) Remove older ssi's and replace with new code
+..done.. 
+
+34) Add ASIlanguage display to admin/records_edit.asp display page.
+...done.  Displays if other than USA
+
+35) Update the instruments.mdb userInfo.country field from a text field to an integer with the countryCode.  Will need to convert existing entries. Use old tools/tools_c_codes.asp tool made for demog.citezenship conversion
+...done.
+35b) Update country form field to use country drop down menu
+...done
+
+36) Replace write in country and citizenship form fields with drop down menu and integer country code.
+...done.
+
+38) Move ASSET db into instruments DB -- No - leave in its own table.  Use inventory.asp to display ASSET records also.
+...done.
+
+39) Add lblVersion drop down menu filter to admin/inventory.asp
+...done.
+
+41) Add group range search fields to kb/menu_log.asp page.
+..done.
+
+42) Replace all instances of session("style" & c)  and replace with an array()
+..done in admin/asset system
+
+45) Update ASI consent form
+...done.
+
+46) Add consent form to ASSET
+...done.
+
+47) Review group composite creation routines and dateAdded, dateUpdated. Do not overwrite dateAdded.
+..done..
+
+58) Update inventory system pages to version 3 code. (add new css, root/images/ urls)
+...done.

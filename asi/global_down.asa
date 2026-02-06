@@ -1,0 +1,26 @@
+<SCRIPT LANGUAGE=VBScript RUNAT=Server>
+
+'	8/28/6
+	session("onWeb") = true ' set to true when uploading to web
+	application("siteDown") = true ' use for maintenance
+	
+	sub application_onstart
+		Application("domainName") = "connectliveleadership.com"
+		Application("mainEmail") = "asi@connectliveleadership.com"
+		application("mainEmail2") = "asi@connectliveleadership.com"
+		Application("adminEmail") = "tech@connectliveleadership.com"
+		
+		application("contactCookie") = "asiContactInfo"' stores admin and customer login userName
+		Application("companyName") = "Connective Leadership Institute"
+		Application("companyAddress") = "1520 East California Blvd."
+		Application("cityStateZip") = "Pasadena, California 91106"
+		Application("phoneNum") = "626-584-5800"
+		application("phoneNumTollFree") = ""
+		Application("faxNum") = "626-584-9500"
+		application("baseTitle") = "CLI: The Connective Leadership Institute: "
+		
+		application("documentsFolder") = "documents"
+		
+	end sub
+	
+</SCRIPT>

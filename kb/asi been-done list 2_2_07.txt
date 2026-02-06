@@ -1,0 +1,206 @@
+ASI been done list 2/7/2007:
+
+1) Add cookie to save last used group # or record in asi admin area.
+... No - do not add
+
+2c) Make a routine so a .txt file record on the web server whenever any records are deleted from the database.
+..done.
+
+3) Create a automated task tool that checks the database for anomalities on a daily/weekly basis and will immediately alert us to any issues.
+Examples: 
+An ASI or OAIS record exists but no log entry for their group exists.
+...done as data integrity project..
+
+6) Update graph legend colors to follow custom colors selected for the polar graph.
+..done..
+
+8) created bulgarian ASI & OASI 
+..done..1/18/2007
+
+9) Create foreign language translation template instruction sheet.
+...done..1.22.7. asi_foreign_language_status.doc
+
+16) Update  domain name registration address information and move account to Registerfly.com
+...done.
+16b) Add SM domain names to account also.
+...done.
+
+23) Look into failed email delivery to jean.lipman@cgu.edu. An ASI alias or user forwards to this address.
+...done. Mailbox fills or has errors, remove alias to this address
+
+40) Completely replace jScript validation on admin/inventory _edit/_update system with ASP and message system
+..done..
+
+42) Replace all instances of session("style" & c)  and replace with an array()
+..done in admin/asset system
+
+52) Make the Asset description (assetTitle) a required field on the ASSET section1
+..done.
+
+57) Add dateClosed info for all closed groups in the group log, use day after last inventory in group as the dateClosed for all log entries with no dateClosed
+..done.
+
+59) Develop Note for recent.asp page to display when an open group has reached or is near its 'expectedUsers' count.
+Also add to recent groups list
+...done.
+
+60) Replace 'I voluntarily accept..' button on consent form with 'Yes' checkbox and button. (Get updated verbiage from Jean)
+....no, leave as is - foreign language translations done already.
+
+63) Add 'sign-up' to bottom of asi_seminars_2007 page in addition to link at top.
+...done. 
+
+64) Remove colons from headings
+...on going
+
+65) When a group is closed, access for users should be disabled
+...done.. 1/30/7
+
+66) Add 'Add todays date' jScript to dateClosed and dateCollected fields on log_edit. Only display id field ="" or null
+...done.
+
+67) Revise group composites system to use the composites database. 
+..done
+
+68) Remove composites records from instruments.mdb DB
+..done
+
+69) Update all pages to use new DB
+..done
+
+71) Remove group composite options from inventory.asp View and Search page.
+..done
+
+72) Update admin/composites_groups.asp page to display all composites for groups or a single group.
+..done
+
+73) Add ability to create a custom sub-group composite by selecting any combination of records from a group.
+..done
+
+75) Display custom group composites on the a/groups_display.asp page
+..done
+
+76) Add feature to be able to give a name to the composite
+..done
+
+78) Add leads tracking system.
+...done.1/21/7
+
+83) Add an 'Email group status to group leader' feature to groups display.asp page that can be sent at any time at the request of a group leader.
+...done. 1/15/7
+
+85) Add a Show Name / Ananomous Settings feature to either display or don't display the ASI inventory users name when printing a graph.
+Always print ID and group #. Add showName column to admin.settings and showName field to settings.asp page.
+...done.
+
+86) Look into and fix error when deleting a record from the admin/recent.asp page
+..done.
+
+87) Check for group count recalc on i/process.asp page.
+..done..ok
+
+88) Update a/inventory_edit.asp validation message for 45 style scores
+..done.
+
+89) Look into and fix bug in i/section2_skip.asp page that entered values from 0 to 7 instead of 1-7 when using the admin 'set answers' feature.
+..done.
+
+90) Look into 69 records with no 45 inventory scores
+...done. Fixed during database activity project
+
+91) Delete my admin records with a 0 in the 45 question data
+..done.
+
+92) Add group notes, username and password to top of groups_display.asp
+...done.
+
+93) Add bolding to field names at top of groups_display.asp
+..done.
+
+97) Update the ASI link in the 'Your ASI#' email to go directly to the results login.asp page.
+..done.
+
+98) Add ASI ID# to subject of email
+..done.
+
+99) Add 'Active groups' to admin/recent.asp page
+Added a link to the nav menu (#107) see if this is ok.
+..done.
+
+100) Create routine to add a dateClosed to all groups with no existing dateClosed. 
+Enter the day after the last day an inventory in the group was submitted.
+...done.
+
+101) Add 'Claremont Graduate University faculty profile' link to jeans CGU page from bio page.
+..done
+
+102) Update IP address in kb/website_setup.asp page
+...done.
+
+105) Move documents and docTypes tables to new records.mdb
+...done.1/21/7
+
+106) Replace 4 'Read more about The Connective Edge and order a copy' type links on l/books.asp page with 'Read more about The Connective Edge' and a new 'Order a copy of the … from Amazon.com' link
+..done.
+
+107) Add a 'View Open Groups' link to the admin nav menu under groups
+...done.
+
+108) Should the settings showName field also hide the name on the inventory results page?
+...yes..done. 2/1/7.  showName now hides both the participants name, ID# and group code information on results, graphs, and overlay graphs
+
+109) Add a 'Groups with an ASI Count within 10 expected users:' display to the recent page. Use sql:
+SQL = "SELECT DISTINCT info.groupCode, info.activeRecord, info.dateAdded, info.dateUpdated, info.groupName, info.asiAllowed, info.oasiAllowed, info.assetAllowed,asiCount,oasiCount,assetCount,expectedUsers FROM info WHERE dateClosed IS NULL AND (asiCount+" & asiCountRange & ") > expectedUsers AND expectedUsers <> 0 ORDER BY dateAdded DESC"
+...done.
+
+110) Replace composites.buildText field with a notesOnly table and field.
+...done.
+
+111) Look at bad record in demog table.
+..done.  not in current web db.
+
+118) Add a new '14 Day ASI & OASI Inventory Activity' section to the admin/recent.asp page and link to list of records.
+...done..1/14/7
+
+120) Add emailer_address_find.asp tool
+...done.  1/14/7
+
+121) Add email address find links to reports_db_activity and groups_display.asp
+...done.  1/15/7
+
+122) Add feature that allows a group leader to log into an ASI area and view their group status.
+...done..  1/27/7
+
+129) on groups_display emailer, make the singleEmailAddress the group leaders by default
+...done. 1/21/7
+
+132) Add link to group summary report 'If this group is complete and should be closed click here'
+...done..1/21/7
+
+134) Add 'If this group is complete and should be closed click here' functionallity.
+Verify group should be closed, set as closed, email group leader and ASI it is closed.
+...posibly send some results..
+
+135) Add link to group summary report 'Click here to request a current group status report.
+...done. 1/22/7
+
+136) Add link to group summary report 'Click here for instructions and FAQ's'
+...done 1/23/7
+
+141) Recalculate the group log totals each time an inventory is saved
+...done..1/10/7... recalculated in a/inventory_update.asp and i/process.asp
+
+144) Add 'smart' feature to leads>follow_up_edit.asp 'Create a Group Leader account from this request' system so that if a group leader account already exists a duplicate is not created.
+...done.  2/1/7
+
+146) Add feature to email cc the group leader when the UserID/password is emailed to ASI users so they can view their results.
+...done... 2/1/7
+
+149) Add automatic 'Your group has been set up....' email to group leaders.
+...done..2/1/7  not automatic, but done with two clicks.
+
+150) Add link to 'email user group access codes' to new users_edit.asp page.
+...done.  2/1/7  emails info to group leader
+
+151) Add 'View SPSS data file columns and codes' to groups_spss.asp page. Remove SPSS info from account.asp page.  Update SPSS main menu link to go to groups_spss.asp and add first time to page / create report feature to groups_spss.asp page.
+...done. 1/30/7

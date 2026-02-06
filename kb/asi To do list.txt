@@ -1,0 +1,443 @@
+ASI to do list: 6/23/2007
+
+4) Add a feature to the group display (admin/groups_display.asp) page that will use the group code from an inventory in the instruments.mdb database and validate that the group code exists in the group log.mdb info table.
+- display text 'Verified' or 'None existing' message.
+
+5) Look @ database memo fields for a possible database overhaul. Remove memo fields that cause the database to 'bloat'.
+...replace with new single table comment system
+
+19) Fancy up the radio buttons used for the 1 to 7 scale on section 2 of the Inventory.
+Replace radio buttons on section 2 of the inventory with images with color coding from Red - yellow - green
+
+20) Make a new image map for the connective leadership model on the AchievingStyles/asi/connectivegraphic.htm page for better navigation
+Use polygons for the links and not rectangular hot spots.
+
+24) Review the company http://www.psyccareers.com for use of the ASI in the future
+
+43) Upgrade the graphing tools available to administrators using the online admin. area.
+Develop a tool to allow admins similar features as CRP's have in the CP Resource Center.
+There are links to the CRP Intranet tool from the admin area temporarilyon the recent activity (admin/recent.asp) page.
+
+48) Make plan to upgrade database to mySql or other database at 50,000 records.
+All SQL statements must be reviewed and updated.
+NOTE: MS Jet-SQL currently being used with the Access 2000 databases supports a SQL statement that calculates Standard Deviation.
+If converting to SQL2006 or mySQL, that do not support a SQL standard deviation feature, there is code on pages that create standard deviation that is still on the page but commented out. THis may be useful to generate the SD the page requires.
+
+49) Compact the instruments.mdb database CONTACT table by removing 3 not-often used fields:
+Move less-used asiLanguage, dateDeleted, and deletedByAdminID columns from contact instruments.mdb table to a new 'extraInfo' table.
+
+50) Make a tool to look for duplicate ASI and OASI inventory records.
+Use SQL, order records by name, search for identical firstName, lastName combination
+Move the second record of any duplicates to the 'questionable validity' group #9002
+
+154) Look into duplicate email address issue in the records.mdb database ACCOUNT table.
+Emails from the 'forgotten password' emailer system can get confused.
+Group leader data and leads data are stored in that database and it seems that group leaders submit request forms that generate multiple 'leads' instead of logging into the CPRC first.
+
+239) Set all group leaders with a null password to password and a number code.
+This will allow the missing password emailer to work.
+
+244) Add a duplicate email address test to all admin/_update pages
+
+53) Create a system that monitors the 'Database activity report' and will display a Status message in the admin area if the Database activity Report discovers a problem.
+
+54) Create a 'complete log' report that will display a list of all groups in the log.mdb database.
+
+56) Change the pencil image on inventory system pages to something more hip.
+
+61) Optimize the main site pages for search engine ranking. 
+Create a new list of targeted keyword phrases.
+
+77) Update main site to direct people to a simple 'more info' request form.
+
+81) Create a system for the Group Summary Report (tools/reports_group_summary.asp) page so a group summary report is emailed to all group leaders of open groups automatically each monday.
+
+81b) Set up a scheduled task on the server to run the 'Weekly group summary report' emailer.
+
+283) Develop 'Graphs available for this group:' section on auto 'close a group' email and system
+
+246b) Add option to Admin group close tool:
+Yes, include information and links on graphs available for group ???? in the email
+Graphs to email to group leader: 
+a1) The ASI group composite (13G)
+a2) ASI female composite (13F) ..unless there are so few (1-3) of one gender group that it would make their personal profiles
+obvious to viewers
+a3) ASI male composite (13M) ..unless there are so few (1-3) of one gender group that it would make their personal profiles
+obvious to viewers
+a4) If there are both female and male composites, overlay one on the other (13M/13F overlay)
+
+o1) The OASI group composite (13GO)
+o2) OASI female composite (13FO)
+o3) OASI male composite (13MO)
+o4) If there are both female and male composites, overlay one on the other (13MO/13FO overlay)
+ 
+c1) If the group took both ASI and OASI, group composite overlays (13G / 13GO overlay)
+Samples) small number (4-5) of individual males and females ASI and OASI with
+their names & any other really identifying info removed, but some
+demographic data -- age, sex, occupation -- left on.  These individuals
+should have profiles that look different from one another, so that people
+see that real individuals, not averaged in the group composite, may have
+pretty jagged profiles, rather than the rounded profiles that the group
+composite produces.
+
+94) Link Number counts in the database activity report (admin/reports_db_activity.asp) page to the inventory display system to list the actual records
+
+95) Add a yearly activity by month report that display inventory submissions, new group leaders, new group log entries, new orders and new leads
+
+104) Add inventory (asi,oasi or asset) specific help to the main inventory login (instruments/login_inventory.asp) and participant Inventory submission success (instruments/confirm.asp) pages
+
+112) Add information on 'Sub-Group Composites' to the Knowledge base glossary (ssi/data_kb.asp file used by kb/glossary.asp) page.
+
+113) Bug reported bug:
+I was unable to update these records because when I hit "Save  Information,"
+the following message comes up: Please enter a value between 1.0 and 7.0.
+It appears that this message only comes up when one of the nine scores 
+reads 1.0 (I didn't get that message with scores of 7.0)
+
+116a) Complete the THAI foreign language version consent form for the ASI/OASI inventory
+
+116b) Complete the THAI foreign language version results for the OASI inventory. (ASI results already created)
+
+123) Create “Set up a group” protocol and prodecure
+We probably need to ask if they have been trained to use the Connective Leadership/Achieving Styles Models and Inventories, and, if not, would they like to be, etc.  
+We also need to know educational level for data collectors, because I don’t want people without a college degree doing this except in special circumstances (like my grandson). 
+Of course, if we ask if they’ve been trained by the institute, we’ll be eliminating people without adequate educational level, so maybe we don’t need to ask that. 
+
+124) Open again the site to individuals who just drop in from cyberspace,
+I would feel anyone could use it to do their own ASI or OASI. 
+Then, however, for individual use, with regard to the age field, we probably have to add a lower-end category to allow 12 year olds and teenagers to use it.
+
+125) Add 2 additional fields to inventory section3 Q15
+self employed, small/medium business; 
+self employed, large business
+2 more fields, with the current one not used by future inventory takers but kept for research purposes so it and the two new fields all will show up in the SPSS template?
+
+We wouldn't throw away the plain "self employed" category in our SPSS data format, but it wouldn't
+have to show up on the instrument in the future, but the data would remain
+and the field would not be overwritten. In doing the analysis, researchers
+who were simply interested in self-employed entrepreneurs could combine all
+three fields (self-employed; self-employed small/medium business;
+self-employed large business). Others who care about the size of the
+business would use either s-e small/medium OR s-e large.
+
+126) Add to the FAQ page:
+1)       What is the price?
+2)       How do you charge? 
+3)       Is it possible to be set up as a group, and then be priced that way instead of individually?
+4)       How do you bill? 
+6)       How do we get/give access for staff/students to take assessments?
+**Carol Bosley**
+217-333-9113
+www.illinoisleadership.uiuc.edu
+
+140) Add to admin FAQ:
+Q: How do we set up a group of 25 where 5 ppl will take the ASI & OASI, and the remainder take only the ASI?
+A: Set up 2 groups.  One with 5 people that can use the ASI and OASI, and another group of 20 that can use the OASI only.
+
+130) Add to CP Research Center area:
+powerpoints
+case studies
+merchandise order area
+artwork files
+They could also order groups online and request specific analysis.
+There would also be an announcements section
+a blog section for the trainers to "communicate" with one another and share best practices
+have pricing information ....done, but will be updated
+CEU information available and all associatd forms
+
+131) Update SPSS file creation tool to add the actual SPSS header to the data. 
+The data needs to be inserted in the middle of an SPSS header file 
+
+143) Review Institutional Review Board (IRB) info.  Their job is to
+protect the research subjects from any problems that might arise from
+participating in the research. From the IRB point of view, it is better if
+all research subjects are anonymous. The rules for academic research seem to
+be getting tighter all the time.
+
+147) Add a feature to the CPRC for group leaders to email a participant their user/password to view results.  
+The user should be emailed this information without the group leader accessing it.
+
+153) Make a new 'what is a connective leadership profile' page.
+
+159) Add 'are you a certified trainer?' option to group request form (tools/group_request.asp) and system
+
+163) Add an 'empty' sample graph and an .ai Illustrator vector file as well to the CPRC KB.
+
+164) Generate a larger graph, then it could be 'shrunk to fit' to increase the resolution for use by CP's.
+
+166) Add user and group leader confirmation emailer to ASSET process/confirm page.
+Should a user be able to log in and view ASSET results?
+
+168) Create set of 5 new images/system/icon_system_log.gif icons
+
+170b) Automatically mark an all digital medium product order as shipped when entered.
+...no.. not yet, see how this works, marking an order as 'shipped' may be a good way to mark it as closed.
+
+171) Add routine to tools/cart_orders_save to look for all digital medium items
+
+189) Embed ASI banner, spacer, and spacer_h1 images in emails instead of using a static link to the website for image sin emails?
+
+190) Review relationships in all databases and add if needed.
+Enforce referencial integrity
+
+191) Remove old paypal account Heather set up.
+
+200) Add custom occupation, seminarDate, contactMethod, and seminarType 1-6 info display to accountType=3 Lead display (admin/follow_up_edit.asp) page.
+
+209) Add new Group Leader / Participant Privacy Consent Form texts to foreign language template
+
+210) Create Thai Group Leader / Participant Privacy Consent Form texts
+
+210) Create Bulgarian Group Leader / Participant Privacy Consent Form texts
+
+212) Add new 'prospects' group to log.  Group for people allowed to 'demo' the asi.
+
+213) Add 'group requests pending' area to CP resource center main page
+
+215) Add a 'Group leader directory' that CP's logged into the CPRC can access to look up personal contact info for other CP's
+
+216) Add to FAQ:
+Q: Should participants be able to contact other participants?
+A: 
+
+217) Create an 'ASI Admin area' overview and common features document.
+
+221) Add male / female / undefined detail level to oasiCount numbers like the ASI (asiCountM, asiCountF, asiCountU) uses.
+
+233) Add screen shots to online help
+
+238) Think about group setup request system.
+Should an order be generated automatically? ...then turned into an invoice if paid?
+
+242) Look into follow up leads / leads edit system.
+There are two different password fields.
+
+248) Fix bug on Order Management (admin/orders_edit.asp) page.
+If an order is entered then the 'Order Type' changed, the order total is not calculated properly.
+
+253) Add to website:
+We have the following available:
+ASI DVD - which highlights through various media clips the 9 different Achieving Styles.
+Artwork CD - which contains all formats of ASI logo and models for web, print, etc. Additionally, it contains Jean's master PowerPoint presentation on the ASI which CP's are given to use. All of these items are proprietary and only given to Certified Practitioners.
+ASI Workbook - This helps in training people on the models with situational Q&A format.
+Books - All of Jeans Books (which I think you have)
+ASI Desktop model
+
+257) Group closed tickler:
+Send an email to leaders with open groups.  Your group will be closing on one week......
+
+258) Fix bug: Terms are not saving on for a new order (admin/orders_edit.asp)
+
+265) Q: Can a person request more OASI's than  ASI's or OASI's and no ASI's?  The system currently says no
+A: ?????
+
+280) Clarify: Should the group type/researcher type/order type level setting be assigned to each group specifically?
+The system currently assigns a group type to each group leader.
+A log entry does not need to have a research type assigned to it...or should it?
+When an order is created for a group the group type can be modified (this effects the billing rates)
+
+284) Add text to all automatic emails sent by the system: 
+Note: To ensure proper delivery of our 
+emails, add application("mainEmail") to your address book, trusted sender list or company white list.
+
+286) Fix bug: New invoices not picking up group leaders terms from ACCOUNT table in records.mdb DB.
+Update and review order link resets the terms?
+
+290) Explain why there are many 9100 series groups for jean and possibly re-assign
+
+291) Explain why there are many 9000 series groups and possibly re-assign
+
+293b) Add support for results in foreign languages to be IS/ARE sensitive. 
+Update the instruments/results.asp page...un-comment the 5 instances to activate the feature after Thai and bulgarian images have been created.
+
+293c) The IS/ARE phrases need to be added to teh foreigh language template
+
+293d) Thai and Bulgarian IS/ARE phrases should be made
+
+298) Add a feature to allow lower 'Level of education' options on the inventory Section 3 Demogs?  For high schoolers?
+Q: What was our decision on this? 
+This would cover Toms 'Grade level' request.
+
+298a) Update foreign language templates, Thai version, Bulgarian version if section 3 updated
+
+299) If a participant supplies their email address and is allowed to review the
+ results online the results are automatically emailed to the participant. 
+There could be an option to email the group leader the results as well.  
+
+300) Develop Groups section: 
+It would be nice to have a section of the website devoted to testimonials, organizational uses of the ASI, or something of that nature.
+
+302) Bug Fix: Possible solution to order type bug: 
+CHANGE orderType associations system to use a group leader level 'group type'.
+Then use the group leaders type as the default on an order/invoice but allow the order type to be changed.
+
+303) Increase the font size on the website (use your judgment on what you can enlarge), and if there are areas that have small point that cannot be enlarged, just let Jean know where those areas are.
+ 
+304) Consider setting up different portals on the homepage to direct the 4 groups to different places on the web, depending on what the person would be searching for or need access to?
+People who visit the Achieving Styles website fall into several categories:
+A.  The general public (people want information on Achieving Styles or are just looking for leadership research/surveys, etc.
+B.  Certified Practitioners/Group Leaders
+C.  Participants (survey takers--users of the ASI instruments)
+D.  ASI administrators
+ 
+306) Look into adding a 'Change Group Code' feature to the Group Log Management (admin/groups_edit.asp) page.
+
+308) Add to FAQ:
+Group ???? Participant Graphs and Text results
+Graphs and Narrative Text results are available for all participants that have given permission for their group leader to view their private results. These results are displayed by viewing the details for a participant found on the group 9717 Summary Report.
+
+310) Create automated system to notify group leaders 10 days previous to closing a group with a reminder that the date is approaching.
+
+312) Consider using 9000 series groups as 'demo' groups.
+
+313) Create an 'ICON GUIDE' document.
+
+314) Add to 'Who can use the ASI'.  Currently high school graduates
+
+315) Make tool to identify which participants have not taken an OASI that are part of a group that has already taken the ASI and needs to complete the OASI as well.
+
+317) Add to FAQ: Time delay for participants that take an ASI then take an OASI
+The key to having unbiased responses in the OASI is
+predicated on the participants waiting a sufficient amount of time after taking the ASI before taking the OASI, so their
+responses on the OASI are not influenced by the ratings they provided on the ASI. We think two weeks is sufficient, but
+realize that might not be realistic in some cases.  I believe 3 days in between taking the ASI and OASI is not enough.
+If you can wait the two weeks, there will be little likelihood that participants would be able to recall how they responded on
+the ASI.  If you can't wait, please try to widen the window of time.
+
+318) Create system to inform Certified Practitioners (group leaders) when changes to policies occur.
+
+319) Should the term 'group leader' be replaced with 'Certified Practitioner' throughout the website?
+165 instances found
+
+320) After reviewing conference notes and started to think about the White papers group leaders are submitting.
+....and was wondering if this is something we should collect when the group leader is requesting a new group.
+...instead of after we go through the work of setting up a new group.
+This would potentially make the group leader put some more thought into the group initially..
+....and then this changes the direction for the ASI because now it is like the group leader is putting a proposal together, which the ASI will then review.
+This seems like it would be quite helpful because we would then have a record on file that all ASI admins could view to understand the group.
+
+321) Add the 'white papers' section as part of the group setup request process.
+It would be helpful to have project summaries from all practitioners who have closed groups within the past 5 or 6 months. We have posted a template on the website, and you can download the form directly. Our goal is to post these summaries on the website so you can see how other practitioners are using the ASI and applying connective leadership in organizations. You can also refer to them when discussing the ASI to potential clients. 
+The project summary template is downloadable and can be found at:
+www.achievingstyles.com/documents/docs_form_group_project_description.doc
+
+- Private sector (modern building icon)
+- Public sector / Non-profit 
+- University / acedemic
+
+
+322) Review other leadership assessments (cognitive, personality, and behavioral) that organizational consultants and trainers are utilizing. Examples of these measures are:
+• DISC Inventory
+• Myers-Briggs
+• Hogan Personality Assessment 
+• Leadership Practices Inventory (Kouzes & Posner)
+• Personal Best Questionnaire (Kouzes & Posner)
+The Achieving Styles Inventory differs from cognitive assessments as it examines behaviors of participants. Consequently, the ASI might complement other measures. 
+
+324) Add new groupType (orderType) 'Demo' and rates.
+...or use a regular rate then discount to the $15 demo rate when making an invoice.
+
+333) Rename the Knowledge base section 'Codes and Conventions' to something more appropriate
+
+336) Update tools/account_login.asp page:
+Make smarter to distinguish between group leaders logging in the the RC or people requesting a study group.
+
+338) Add 'Pricing chart' link to order page in CPRC
+
+339) Update FAQ's to include info for new group resource center and group leader setup/info
+
+341)Add to FAQ:
+How do I add a new ASSET record to the database?
+1) You can access it through the Admin area under 'Inventories'
+or
+2) Assign your personal 9700 series group permission to use the ASSET, log out of the admin area, then 'Use an Inventory as a pre-paid group', log in, select ASSET.
+
+342) Make system that allows 9 style score values to be entered and a graph or overlay graph to be generated instantly.
+Add ability to select graph colors.
+
+343) Would the ASI ever like to ever build a composite that uses a time frame as a variable.
+
+344) Add to FAQ:
+did a researcher ever ask about the difference between people who submit an inventory at the beginning of the alloted time period compared to one submitted at the last minute
+
+345) 360 focus tool:
+Q: Should the first, focal person, be able to see their results?
+A: Up to consultant to use this feature
+
+Q: Should focal users (evaluators) see their results?
+A: No.
+
+347) Add feature to support Composites for ASSETS
+a) Add 'Group ASSET Composite' info section to the ASSET section on the 'Inventories: Group ???? Details' page (admin/groups_display.asp?groupCode=9700)
+b) Add support to the graphing system to support the ASSET group composite (13AG) record (ssi/graph.asp page + others??)
+c) Add support to the overlay graphing system to support the ASSET group composite (13AG) record (ssi/graph_overlay.asp page + others??)
+d) Update the Narrative results page to generate results for ASSET composites (instruments/results.asp)
+e) Update the Cert. Prac. resourse center to display ASSET composite info on graphs and group summary report.
+f) Update SPSS text file creator routine to export ASSET data
+g) Design a system to allow specific ASSETS to be removed from an ASSET composite
+
+347b) ASI and OASI inventories are stored in the instruments.mdb database and ASSET inventories are saved in the asset.mdb database.
+ASSET data does not store the 45 questions from the inventory but only stores the 9 calculated style scores.
+ASSET data does not store demographic data either.
+This structure could be acceptable but consideration given to moving the data from the asset.mdb database into the more complete instruments.mdb database
+Review the way 360 feedback inventories have effected the system
+
+349) Add to FAQ:
+1) It appears that the browser, or that it is used on a Mac, is not the problem.
+2) In looking at the screen shot of the ASI web page, I see that the area of text displayed (part of section 2) is very small relative to the amount of space available on the page.
+There is a lot of white space on both the right and left sides of the section 2 questions and the text for the questions is very small.
+This leads me to believe that the user has a very high screen resolution setting on their computer.
+3) I also notice that the size of the radio buttons (the seven circles on the never/always scale) is large compared to the size of the text.....in fact, the buttons (circles) appear larger.
+.....so on a system like mine, at 1076 x 768, screen resolution, radio buttons that are larger than the text would look awful and that size/ration format is not used.
+4) The size of radio buttons, check boxes, and 'form fields' like that may be controlled by the operating system.
+Settings where these 'form fields' are larger than the text font size will always cause display problems with layouts.
+5) I would advise the user to:
+a) Reduce their operating system screen resolution to increase the text size while the form fields stay the same size
+.....or....
+b) Reduce the 'form fields' size to be consistent with their text size.
+
+350) Create Japanese version of the ASI and OASI
+
+352) Upgrade 'results access password request' system bug for instruments.mdb CONTACT table.  The system looks up an ID by email address.  If there are duplicate email addresses there is no way for the system to know which one to retreive.
+Code needs to be added that looks for an email address/group code maybe.
+
+353) Fix bug: -1 Inventories from the 'admin/groups_display.asp?groupCode=807' page on this line:
+Adrienne's Demo Group 807, no inventories yet
+Actual participants: 0 ASI's (0M|0F|0U), 0 OASI's, 0 ASSET's, Total: -1 Inventories
+
+359) "We would then like to have the capability of creating a peer composite,
+external composite, subordinate composite, direct report composite, etc., so
+we could see how the polar graphs differ.  If Kevin can add a field to
+capture the evaluator's relationship to the focal person, we would need that
+field to be at the end of the SPSS file (i.e., the last variable) as most
+cases in the SPSS file are those who have not taken the 360 and believe me,
+we do NOT want to have to mess with the variable layout in SPSS." Kathie reminds me that we need to have the new field at the END of the SPSS
+file so that it doesn't mess up our coding
+
+360) Did Kathie write to you to say we don't need 27 paragraphs for the 360. We
+only need to be able to add a line before the paragraphs that says:
+
+"The ______ (peers, direct reports, external contacts, people to whom you
+report, the combined groups who evaluated you) -- one is selected for each
+group) perceive you in the following way:"
+
+361) add one item on the 360 that indicates which group (peers, direct reports, external contacts, people to whom the focal
+person reports, the combined group) the evaluator belongs to?
+
+362) Can we get a composite for each separate group and then a grand composite for all the
+groups combined?
+
+363) Change company name from 'Achieving Styles Institute' to 'Connective Leadership Institute'
+ on all the pages of the website and wherever it appears in the body of text.
+Please note: WE ARE NOT CHANGING THE NAMES OF THE
+INVENTORIES AT THIS TIME.
+
+363b) Also on the homepage the ASI logo is "embossed" on the white background.
+If we can substitute the new "CLI" logo, that would be great; otherwise, can we eliminate the ASI logo
+background on the homepage (and anywhere else it might be, but I don't think
+it is anywhere else)
+
+363c)  Somewhere, we need to indicate that the name was previously the "Achieving
+Styles Institute."
+
+364) 
